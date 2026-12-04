@@ -1,0 +1,3753 @@
+
+<!DOCTYPE html>
+<html lang="es-MX">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="theme-color" content="#06152D">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <title>Coro Angelus | Finanzas</title>
+
+    <link rel="icon" href="logo.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+
+        .app-contenido {
+            max-width: 480px;
+            padding: 18px 15px;
+        }
+
+        .header-contenido {
+            max-width: 480px;
+        }
+
+        .nav-inferior {
+            max-width: 480px;
+            width: 100%;
+            left: 50%;
+            right: auto;
+            transform: translateX(-50%);
+        }
+
+        .balance-principal {
+            background: linear-gradient(
+                135deg,
+                #06152D,
+                #102C50
+            );
+            color: white;
+            padding: 25px 20px;
+            border-radius: 23px;
+            margin-bottom: 18px;
+        }
+
+        .balance-principal small {
+            color: #CAD5E6;
+            font-size: 12px;
+        }
+
+        .balance-principal h2 {
+            font-size: 34px;
+            color: #EAD5A5;
+            font-weight: 700;
+            margin: 12px 0 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .balance-detalles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .balance-detalles div {
+            background: rgba(255,255,255,.08);
+            border-radius: 13px;
+            padding: 12px;
+            min-width: 0;
+        }
+
+        .balance-detalles strong {
+            display: block;
+            margin-top: 6px;
+            font-size: 17px;
+            overflow-wrap: anywhere;
+        }
+
+        .indicadores {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .indicador {
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            padding: 15px;
+            min-width: 0;
+        }
+
+        .indicador i {
+            font-size: 23px;
+            color: var(--dorado);
+        }
+
+        .indicador small {
+            display: block;
+            font-size: 11px;
+            color: var(--secundario);
+            margin: 10px 0 5px;
+        }
+
+        .indicador strong {
+            font-size: 18px;
+            overflow-wrap: anywhere;
+        }
+
+        .acciones-finanzas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .accion-finanza {
+            background: var(--tarjeta);
+            color: var(--texto);
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            padding: 15px 5px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .accion-finanza i {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 8px;
+            color: var(--dorado);
+        }
+
+        .pestanas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            padding: 5px;
+            border-radius: 14px;
+            margin-bottom: 15px;
+        }
+
+        .pestana {
+            border: none;
+            background: transparent;
+            color: var(--secundario);
+            border-radius: 10px;
+            padding: 12px 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .pestana.activa {
+            background: var(--azul);
+            color: white;
+        }
+
+        .movimiento {
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .movimiento-cabecera {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .movimiento-icono {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            font-size: 20px;
+        }
+
+        .icono-ingreso {
+            color: #198754;
+            background: rgba(25,135,84,.12);
+        }
+
+        .icono-egreso {
+            color: #DC3545;
+            background: rgba(220,53,69,.12);
+        }
+
+        .movimiento-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .movimiento-info h6 {
+            font-size: 13px;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .movimiento-info small {
+            color: var(--secundario);
+            font-size: 11px;
+        }
+
+        .importe {
+            font-size: 14px;
+            font-weight: 700;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .importe-ingreso {
+            color: #198754;
+        }
+
+        .importe-egreso {
+            color: #DC3545;
+        }
+
+        .movimiento-detalle {
+            font-size: 12px;
+            color: var(--secundario);
+            margin-top: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .pendiente {
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-left: 4px solid #D4AF37;
+            border-radius: 15px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .pendiente h6 {
+            font-size: 15px;
+        }
+
+        .pendiente p {
+            font-size: 12px;
+            color: var(--secundario);
+            margin-bottom: 8px;
+        }
+
+        .pendiente strong {
+            display: block;
+            font-size: 20px;
+            margin: 10px 0;
+        }
+
+        .barra-progreso {
+            background: var(--borde);
+            height: 8px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .barra-progreso div {
+            background: #198754;
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        .aviso-finanzas {
+            background: rgba(212,175,55,.12);
+            border: 1px solid rgba(212,175,55,.35);
+            border-radius: 13px;
+            padding: 13px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .modal-dialog {
+            width: 100%;
+            max-width: 480px;
+            height: 100%;
+            margin: auto;
+        }
+
+        .modal-content {
+            height: 100%;
+            border-radius: 0;
+        }
+
+        .modal-header {
+            border-radius: 0;
+        }
+
+        .modal-body {
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding-bottom: calc(
+                15px + env(safe-area-inset-bottom)
+            );
+        }
+
+        .resumen-pago {
+            background: var(--azul);
+            color: white;
+            border-radius: 15px;
+            padding: 17px;
+            margin-bottom: 18px;
+        }
+
+        .resumen-pago div {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .resumen-pago div:last-child {
+            margin-bottom: 0;
+            color: var(--champagne);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+    </style>
+
+</head>
+
+<body class="app" style="visibility:hidden">
+
+    <div id="encabezado"></div>
+
+    <main class="app-contenido aparecer">
+
+        <h1 class="titulo-pagina">Finanzas</h1>
+
+        <p class="subtitulo-pagina">
+            Administración económica de Coro Angelus.
+        </p>
+
+        <div id="avisoConexion"
+             class="aviso-finanzas">
+
+            Consultando información...
+
+        </div>
+
+        <div class="mb-3">
+
+            <label for="mes"
+                   class="form-label">
+
+                Periodo de consulta
+
+            </label>
+
+            <input type="month"
+                   id="mes"
+                   class="form-control">
+
+        </div>
+
+        <!-- BALANCE -->
+
+        <section class="balance-principal">
+
+            <small>Flujo neto del periodo</small>
+
+            <h2 id="balance">$0.00</h2>
+
+            <div class="balance-detalles">
+
+                <div>
+
+                    <small>Ingresos recibidos</small>
+
+                    <strong id="ingresos">$0.00</strong>
+
+                </div>
+
+                <div>
+
+                    <small>Egresos realizados</small>
+
+                    <strong id="egresos">$0.00</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="indicadores">
+
+            <div class="indicador">
+
+                <i class="bi bi-wallet2"></i>
+
+                <small>Por cobrar · Global</small>
+
+                <strong id="porCobrar">$0.00</strong>
+
+            </div>
+
+            <div class="indicador">
+
+                <i class="bi bi-people"></i>
+
+                <small>Por pagar · Global</small>
+
+                <strong id="porPagar">$0.00</strong>
+
+            </div>
+
+            <div class="indicador">
+
+                <i class="bi bi-graph-up-arrow"></i>
+
+                <small>Ganancia estimada del mes</small>
+
+                <strong id="gananciaEstimada">$0.00</strong>
+
+            </div>
+
+            <div class="indicador">
+
+                <i class="bi bi-calendar-check"></i>
+
+                <small>Celebraciones del mes</small>
+
+                <strong id="totalCelebraciones">0</strong>
+
+            </div>
+
+        </section>
+
+        <!-- ACCIONES -->
+
+        <section class="acciones-finanzas">
+
+            <button id="btnIngreso"
+                    class="accion-finanza"
+                    disabled>
+
+                <i class="bi bi-cash-coin"></i>
+
+                Registrar cobro
+
+            </button>
+
+            <button id="btnGasto"
+                    class="accion-finanza"
+                    disabled>
+
+                <i class="bi bi-receipt"></i>
+
+                Registrar gasto
+
+            </button>
+
+            <button id="btnIntegrante"
+                    class="accion-finanza"
+                    disabled>
+
+                <i class="bi bi-person-check"></i>
+
+                Pagar integrante
+
+            </button>
+
+        </section>
+
+        <!-- PESTAÑAS -->
+
+        <section class="pestanas">
+
+            <button class="pestana activa"
+                    data-seccion="movimientos">
+
+                Movimientos
+
+            </button>
+
+            <button class="pestana"
+                    data-seccion="cobros">
+
+                Por cobrar
+
+            </button>
+
+            <button class="pestana"
+                    data-seccion="integrantes">
+
+                Por pagar
+
+            </button>
+
+        </section>
+
+        <!-- MOVIMIENTOS -->
+
+        <section id="seccionMovimientos">
+
+            <div class="buscador">
+
+                <i class="bi bi-search"></i>
+
+                <input type="search"
+                       id="buscar"
+                       class="form-control"
+                       placeholder="Buscar movimiento...">
+
+            </div>
+
+            <select id="filtroMovimiento"
+                    class="form-select mb-3">
+
+                <option value="todos">
+                    Todos los movimientos
+                </option>
+
+                <option value="ingreso">
+                    Ingresos
+                </option>
+
+                <option value="egreso">
+                    Egresos
+                </option>
+
+                <option value="integrante">
+                    Pagos a integrantes
+                </option>
+
+                <option value="anulado">
+                    Movimientos anulados
+                </option>
+
+            </select>
+
+            <div id="listaMovimientos"></div>
+
+        </section>
+
+        <!-- CUENTAS POR COBRAR -->
+
+        <section id="seccionCobros" hidden>
+
+            <h5 class="seccion-titulo">
+                Saldos pendientes de clientes
+            </h5>
+
+            <div id="listaCobros"></div>
+
+        </section>
+
+        <!-- PAGOS PENDIENTES -->
+
+        <section id="seccionIntegrantes" hidden>
+
+            <h5 class="seccion-titulo">
+                Remuneraciones pendientes
+            </h5>
+
+            <div id="listaIntegrantes"></div>
+
+        </section>
+
+    </main>
+
+    <div id="navegacion"></div>
+
+    <!-- REGISTRAR MOVIMIENTO -->
+
+    <div class="modal fade"
+         id="modalMovimiento"
+         tabindex="-1"
+         aria-labelledby="tituloModal">
+
+        <div class="modal-dialog modal-dialog-scrollable">
+
+            <form id="formMovimiento"
+                  class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title"
+                        id="tituloModal">
+
+                        Registrar movimiento
+
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar">
+
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="campoCelebracion"
+                         class="mb-3">
+
+                        <label for="celebracion"
+                               class="form-label">
+
+                            Celebración
+
+                        </label>
+
+                        <select id="celebracion"
+                                class="form-select">
+                        </select>
+
+                    </div>
+
+                    <div id="campoBeneficiario"
+                         class="mb-3"
+                         hidden>
+
+                        <label for="beneficiario"
+                               class="form-label">
+
+                            Integrante
+
+                        </label>
+
+                        <select id="beneficiario"
+                                class="form-select">
+                        </select>
+
+                    </div>
+
+                    <div id="resumenPago"
+                         class="resumen-pago"
+                         hidden>
+
+                        <div>
+
+                            <span>Total acordado</span>
+
+                            <strong id="resumenTotal"></strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Importe registrado</span>
+
+                            <strong id="resumenRegistrado"></strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Saldo pendiente</span>
+
+                            <strong id="resumenPendiente"></strong>
+
+                        </div>
+
+                    </div>
+
+                    <div id="campoTipoPago"
+                         class="mb-3">
+
+                        <label for="tipoPago"
+                               class="form-label">
+
+                            Tipo de cobro
+
+                        </label>
+
+                        <select id="tipoPago"
+                                class="form-select">
+
+                            <option value="anticipo">
+                                Anticipo
+                            </option>
+
+                            <option value="abono">
+                                Abono
+                            </option>
+
+                            <option value="liquidacion">
+                                Liquidación
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div id="campoCategoria"
+                         class="mb-3"
+                         hidden>
+
+                        <label for="categoria"
+                               class="form-label">
+
+                            Categoría del gasto
+
+                        </label>
+
+                        <select id="categoria"
+                                class="form-select">
+
+                            <option value="transporte">
+                                Transporte
+                            </option>
+
+                            <option value="combustible">
+                                Combustible
+                            </option>
+
+                            <option value="equipo">
+                                Equipo musical
+                            </option>
+
+                            <option value="mantenimiento">
+                                Mantenimiento
+                            </option>
+
+                            <option value="alimentacion">
+                                Alimentación
+                            </option>
+
+                            <option value="publicidad">
+                                Publicidad
+                            </option>
+
+                            <option value="otros">
+                                Otros gastos
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div id="campoConcepto"
+                         class="mb-3"
+                         hidden>
+
+                        <label for="concepto"
+                               class="form-label">
+
+                            Concepto
+
+                        </label>
+
+                        <input type="text"
+                               id="concepto"
+                               class="form-control"
+                               maxlength="150">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="monto"
+                               class="form-label">
+
+                            Importe (MXN) *
+
+                        </label>
+
+                        <input type="number"
+                               id="monto"
+                               class="form-control"
+                               inputmode="decimal"
+                               min="0.01"
+                               max="10000000"
+                               step="0.01"
+                               placeholder="0.00"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="fecha"
+                               class="form-label">
+
+                            Fecha del movimiento *
+
+                        </label>
+
+                        <input type="date"
+                               id="fecha"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="metodo"
+                               class="form-label">
+
+                            Método de pago *
+
+                        </label>
+
+                        <select id="metodo"
+                                class="form-select"
+                                required>
+
+                            <option value="efectivo">
+                                Efectivo
+                            </option>
+
+                            <option value="transferencia">
+                                Transferencia
+                            </option>
+
+                            <option value="deposito">
+                                Depósito bancario
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="referencia"
+                               class="form-label">
+
+                            Referencia de pago
+
+                        </label>
+
+                        <input type="text"
+                               id="referencia"
+                               class="form-control"
+                               maxlength="150"
+                               placeholder="Opcional">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="observaciones"
+                               class="form-label">
+
+                            Observaciones
+
+                        </label>
+
+                        <textarea id="observaciones"
+                                  class="form-control"
+                                  rows="3"
+                                  maxlength="500">
+                        </textarea>
+
+                    </div>
+
+                    <div class="aviso-finanzas">
+
+                        Registra únicamente dinero que
+                        realmente hayas recibido o entregado.
+
+                    </div>
+
+                    <div class="form-check mb-3">
+
+                        <input type="checkbox"
+                               id="confirmarMovimiento"
+                               class="form-check-input"
+                               required>
+
+                        <label for="confirmarMovimiento"
+                               class="form-check-label">
+
+                            Confirmo que este movimiento
+                            económico se realizó.
+
+                        </label>
+
+                    </div>
+
+                    <div id="errorMovimiento"
+                         class="alert alert-danger"
+                         role="alert"
+                         hidden>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="submit"
+                            id="btnGuardar"
+                            class="btn-angelus w-100">
+
+                        <i class="bi bi-check-lg me-2"></i>
+
+                        Guardar movimiento
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module">
+
+        import { db, auth } from "./firebase.js";
+
+        import {
+            protegerPagina
+        } from "./auth.js";
+
+        import {
+            iniciarApp,
+            moneda,
+            normalizar,
+            fechaActual,
+            formatoFecha,
+            mostrarAlerta
+        } from "./app.js";
+
+        import {
+
+            collection,
+            doc,
+            query,
+            where,
+            onSnapshot,
+            getDocFromServer,
+            getDocsFromServer,
+            runTransaction,
+            serverTimestamp
+
+        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+        const $ = id => document.getElementById(id);
+
+        let usuario;
+
+        let celebraciones = [];
+
+        let pagos = [];
+
+        let finanzas = [];
+
+        let modo = "ingreso";
+
+        let ocupado = false;
+
+        let iniciado = false;
+
+        let parametrosProcesados = false;
+
+        const estados = {};
+
+        const colecciones = [
+
+            "celebraciones",
+            "pagos",
+            "finanzas"
+
+        ];
+
+        const modal = new bootstrap.Modal(
+            $("modalMovimiento")
+        );
+
+        // UTILIDADES
+
+        function elemento(etiqueta, clase, texto) {
+
+            const nodo = document.createElement(etiqueta);
+
+            if (clase) nodo.className = clase;
+
+            if (texto !== undefined) {
+
+                nodo.textContent = texto;
+
+            }
+
+            return nodo;
+
+        }
+
+        function centavos(valor) {
+
+            const numero = Number(valor ?? 0);
+
+            if (!Number.isFinite(numero)) {
+
+                throw new Error("Importe inválido.");
+
+            }
+
+            return Math.round(numero * 100);
+
+        }
+
+        function pesos(valor) {
+
+            return valor / 100;
+
+        }
+
+        function dinero(valor) {
+
+            return moneda(pesos(valor));
+
+        }
+
+        function activo(registro) {
+
+            return registro.estado === "registrado";
+
+        }
+
+        function nombreUsuario() {
+
+            return usuario.displayName ||
+                   usuario.email ||
+                   "Administrador";
+
+        }
+
+        function sincronizado() {
+
+            return navigator.onLine &&
+
+                colecciones.every(nombre =>
+
+                    estados[nombre]?.cargado &&
+                    estados[nombre]?.servidor &&
+                    !estados[nombre]?.error
+
+                );
+
+        }
+
+        function cargado() {
+
+            return colecciones.every(
+                nombre => estados[nombre]?.cargado
+            );
+
+        }
+
+        function nombreEvento(evento) {
+
+            return evento.nombreEvento ||
+                   evento.tipo ||
+                   "Celebración";
+
+        }
+
+        function etiquetaTipo(tipo) {
+
+            const etiquetas = {
+
+                anticipo: "Anticipo",
+                abono: "Abono",
+                liquidacion: "Liquidación",
+                reembolso: "Reembolso",
+                penalizacion: "Penalización anterior",
+                gasto: "Gasto",
+                integrante: "Pago a integrante",
+                socio: "Pago a socio anterior",
+                ingreso: "Ingreso"
+
+            };
+
+            return etiquetas[tipo] || tipo;
+
+        }
+
+        function actualizarConexion() {
+
+            const disponible =
+                sincronizado() && !ocupado;
+
+            [
+
+                "btnIngreso",
+                "btnGasto",
+                "btnIntegrante",
+                "btnGuardar"
+
+            ].forEach(id => {
+
+                $(id).disabled = !disponible;
+
+            });
+
+            const aviso = $("avisoConexion");
+
+            aviso.hidden = false;
+
+            if (
+
+                colecciones.some(
+                    nombre => estados[nombre]?.error
+                )
+
+            ) {
+
+                aviso.textContent =
+                    "No se pudieron consultar todos los registros.";
+
+            } else if (!cargado()) {
+
+                aviso.textContent =
+                    "Consultando información financiera...";
+
+            } else if (!sincronizado()) {
+
+                aviso.textContent =
+                    "Mostrando información local. Conéctate a internet para registrar movimientos.";
+
+            } else {
+
+                aviso.hidden = true;
+
+            }
+
+        }
+
+        // COBROS DE CLIENTES
+
+        function recibidoEvento(id, registros = pagos) {
+
+            return registros.filter(p =>
+
+                p.celebracionId === id &&
+                activo(p)
+
+            ).reduce((total, p) => {
+
+                if (p.tipo === "reembolso") {
+
+                    return total - centavos(p.monto);
+
+                }
+
+                if (
+
+                    ["anticipo", "abono", "liquidacion"]
+                        .includes(p.tipo)
+
+                ) {
+
+                    return total + centavos(p.monto);
+
+                }
+
+                return total;
+
+            }, 0);
+
+        }
+
+        function saldoEvento(evento, registros = pagos) {
+
+            return centavos(evento.total) -
+                   recibidoEvento(evento.id, registros);
+
+        }
+
+        // REMUNERACIONES
+
+        function remuneraciones(evento) {
+
+            return Array.isArray(evento.integrantes)
+                ? evento.integrantes
+                : [];
+
+        }
+
+        function pagadoIntegrante(
+            eventoId,
+            integranteId,
+            registros = finanzas
+        ) {
+
+            return registros.filter(f =>
+
+                activo(f) &&
+                f.tipo === "integrante" &&
+                f.celebracionId === eventoId &&
+                f.beneficiarioId === integranteId
+
+            ).reduce(
+
+                (total, f) => total + centavos(f.monto),
+
+                0
+
+            );
+
+        }
+
+        function pendienteIntegrante(
+            evento,
+            integrante,
+            registros = finanzas
+        ) {
+
+            return centavos(integrante.monto) -
+
+                pagadoIntegrante(
+
+                    evento.id,
+
+                    integrante.id,
+
+                    registros
+
+                );
+
+        }
+
+        // MOVIMIENTOS UNIFICADOS
+        // Se evita duplicar los cobros registrados en pagos.
+
+        function obtenerMovimientos() {
+
+            const resultado = pagos.map(p => ({
+
+                ...p,
+
+                origen: "pagos",
+
+                direccion:
+                    p.tipo === "reembolso"
+                        ? "egreso"
+                        : "ingreso",
+
+                fechaMovimiento:
+                    p.fechaPago || p.fecha || "",
+
+                titulo:
+                    etiquetaTipo(p.tipo),
+
+                detalle:
+                    p.clienteNombre || ""
+
+            }));
+
+            finanzas.forEach(f => {
+
+                // Ignorar copias explícitas de pagos.
+
+                if (f.pagoId || f.origen === "pagos") {
+
+                    return;
+
+                }
+
+                resultado.push({
+
+                    ...f,
+
+                    origen: "finanzas",
+
+                    direccion:
+
+                        f.direccion ||
+
+                        (
+                            f.tipo === "ingreso"
+                                ? "ingreso"
+                                : "egreso"
+                        ),
+
+                    fechaMovimiento:
+                        f.fecha || "",
+
+                    titulo:
+                        f.concepto || etiquetaTipo(f.tipo),
+
+                    detalle:
+                        f.beneficiarioNombre ||
+                        f.celebracionNombre ||
+                        f.categoria ||
+                        ""
+
+                });
+
+            });
+
+            return resultado;
+
+        }
+
+        // INDICADORES
+
+        function actualizarResumen() {
+
+            if (!cargado()) return;
+
+            const mes = $("mes").value;
+
+            const movimientos = obtenerMovimientos()
+                .filter(m =>
+
+                    activo(m) &&
+                    m.fechaMovimiento.startsWith(mes)
+
+                );
+
+            let ingresos = 0;
+
+            let egresos = 0;
+
+            movimientos.forEach(m => {
+
+                if (m.direccion === "ingreso") {
+
+                    ingresos += centavos(m.monto);
+
+                } else {
+
+                    egresos += centavos(m.monto);
+
+                }
+
+            });
+
+            const vigentes = celebraciones.filter(e =>
+
+                e.estado !== "cancelada"
+
+            );
+
+            const eventosMes = vigentes.filter(e =>
+
+                String(e.fecha || "").startsWith(mes)
+
+            );
+
+            const porCobrar = vigentes.reduce(
+
+                (total, e) =>
+
+                    total + Math.max(0, saldoEvento(e)),
+
+                0
+
+            );
+
+            let porPagar = 0;
+
+            vigentes.forEach(e => {
+
+                remuneraciones(e).forEach(i => {
+
+                    porPagar += Math.max(
+
+                        0,
+
+                        pendienteIntegrante(e, i)
+
+                    );
+
+                });
+
+            });
+
+            const ganancia = eventosMes.reduce(
+
+                (total, e) => {
+
+                    const remuneracion =
+                        remuneraciones(e).reduce(
+
+                            (suma, i) =>
+                                suma + centavos(i.monto),
+
+                            0
+
+                        );
+
+                    const gastos = finanzas.filter(f =>
+
+                        activo(f) &&
+                        f.tipo === "gasto" &&
+                        f.celebracionId === e.id
+
+                    ).reduce(
+
+                        (suma, f) =>
+                            suma + centavos(f.monto),
+
+                        0
+
+                    );
+
+                    const sociosAnteriores =
+                        centavos(e.pagoSocios || 0);
+
+                    const gastoPrevisto = Math.max(
+
+                        centavos(e.gastos || 0),
+
+                        gastos
+
+                    );
+
+                    return total +
+
+                        centavos(e.total) -
+
+                        remuneracion -
+
+                        sociosAnteriores -
+
+                        gastoPrevisto;
+
+                },
+
+                0
+
+            );
+
+            $("balance").textContent =
+                dinero(ingresos - egresos);
+
+            $("ingresos").textContent =
+                dinero(ingresos);
+
+            $("egresos").textContent =
+                dinero(egresos);
+
+            $("porCobrar").textContent =
+                dinero(porCobrar);
+
+            $("porPagar").textContent =
+                dinero(porPagar);
+
+            $("gananciaEstimada").textContent =
+                dinero(ganancia);
+
+            $("totalCelebraciones").textContent =
+                eventosMes.length;
+
+        }
+
+        // LISTA DE MOVIMIENTOS
+
+        function mostrarMovimientos() {
+
+            const lista = $("listaMovimientos");
+
+            lista.replaceChildren();
+
+            if (!cargado()) {
+
+                lista.textContent =
+                    "Cargando movimientos...";
+
+                return;
+
+            }
+
+            const mes = $("mes").value;
+
+            const filtro = $("filtroMovimiento").value;
+
+            const buscar = normalizar(
+                $("buscar").value
+            );
+
+            const movimientos = obtenerMovimientos()
+
+                .filter(m => {
+
+                    if (
+
+                        !m.fechaMovimiento.startsWith(mes)
+
+                    ) return false;
+
+                    if (
+
+                        filtro === "anulado" &&
+                        m.estado !== "anulado"
+
+                    ) return false;
+
+                    if (
+
+                        filtro !== "anulado" &&
+                        !activo(m)
+
+                    ) return false;
+
+                    if (
+
+                        filtro === "ingreso" &&
+                        m.direccion !== "ingreso"
+
+                    ) return false;
+
+                    if (
+
+                        filtro === "egreso" &&
+                        m.direccion !== "egreso"
+
+                    ) return false;
+
+                    if (
+
+                        filtro === "integrante" &&
+                        m.tipo !== "integrante"
+
+                    ) return false;
+
+                    return normalizar([
+
+                        m.titulo,
+                        m.detalle,
+                        m.referencia,
+                        m.folio,
+                        m.observaciones
+
+                    ].join(" ")).includes(buscar);
+
+                })
+
+                .sort((a, b) =>
+
+                    b.fechaMovimiento.localeCompare(
+                        a.fechaMovimiento
+                    )
+
+                );
+
+            if (!movimientos.length) {
+
+                lista.appendChild(
+
+                    elemento(
+
+                        "div",
+
+                        "tarjeta vacio",
+
+                        "No hay movimientos en este periodo."
+
+                    )
+
+                );
+
+                return;
+
+            }
+
+            movimientos.forEach(m => {
+
+                const tarjeta = elemento(
+                    "article",
+                    "movimiento"
+                );
+
+                const cabecera = elemento(
+                    "div",
+                    "movimiento-cabecera"
+                );
+
+                const ingreso =
+                    m.direccion === "ingreso";
+
+                const icono = elemento(
+
+                    "div",
+
+                    "movimiento-icono " +
+
+                    (
+                        ingreso
+                            ? "icono-ingreso"
+                            : "icono-egreso"
+                    )
+
+                );
+
+                icono.appendChild(
+
+                    elemento(
+
+                        "i",
+
+                        ingreso
+
+                            ? "bi bi-arrow-down-left"
+
+                            : "bi bi-arrow-up-right"
+
+                    )
+
+                );
+
+                const info = elemento(
+                    "div",
+                    "movimiento-info"
+                );
+
+                info.append(
+
+                    elemento(
+                        "h6",
+                        "",
+                        m.titulo
+                    ),
+
+                    elemento(
+
+                        "small",
+
+                        "",
+
+                        formatoFecha(m.fechaMovimiento)
+
+                    )
+
+                );
+
+                const importe = elemento(
+
+                    "div",
+
+                    "importe " +
+
+                    (
+                        ingreso
+                            ? "importe-ingreso"
+                            : "importe-egreso"
+                    ),
+
+                    (
+                        ingreso ? "+ " : "- "
+                    ) + moneda(m.monto)
+
+                );
+
+                cabecera.append(
+                    icono,
+                    info,
+                    importe
+                );
+
+                tarjeta.appendChild(cabecera);
+
+                tarjeta.appendChild(
+
+                    elemento(
+
+                        "div",
+
+                        "movimiento-detalle",
+
+                        [
+
+                            m.detalle,
+
+                            m.metodo,
+
+                            m.referencia
+
+                        ].filter(Boolean).join(" · ")
+
+                    )
+
+                );
+
+                if (m.estado === "anulado") {
+
+                    tarjeta.appendChild(
+
+                        elemento(
+
+                            "p",
+
+                            "movimiento-detalle",
+
+                            "Anulado: " +
+                            (m.motivoAnulacion || "")
+
+                        )
+
+                    );
+
+                } else {
+
+                    const boton = elemento(
+
+                        "button",
+
+                        "btn-secundario w-100 mt-3",
+
+                        "Anular registro"
+
+                    );
+
+                    boton.disabled =
+
+                        !sincronizado() || ocupado;
+
+                    boton.onclick = () =>
+                        anularMovimiento(m);
+
+                    tarjeta.appendChild(boton);
+
+                }
+
+                lista.appendChild(tarjeta);
+
+            });
+
+        }
+
+        // SALDOS PENDIENTES
+
+        function mostrarCobros() {
+
+            const lista = $("listaCobros");
+
+            lista.replaceChildren();
+
+            const pendientes = celebraciones.filter(e =>
+
+                e.estado !== "cancelada" &&
+                saldoEvento(e) > 0
+
+            ).sort((a, b) =>
+
+                String(a.fecha || "").localeCompare(
+                    String(b.fecha || "")
+                )
+
+            );
+
+            if (!pendientes.length) {
+
+                lista.appendChild(
+
+                    elemento(
+
+                        "div",
+
+                        "tarjeta vacio",
+
+                        "No hay saldos pendientes."
+
+                    )
+
+                );
+
+                return;
+
+            }
+
+            pendientes.forEach(e => {
+
+                const tarjeta = elemento(
+                    "article",
+                    "pendiente"
+                );
+
+                const total = centavos(e.total);
+
+                const recibido = recibidoEvento(e.id);
+
+                const saldo = total - recibido;
+
+                tarjeta.append(
+
+                    elemento(
+                        "h6",
+                        "",
+                        e.clienteNombre || "Cliente"
+                    ),
+
+                    elemento(
+                        "p",
+                        "",
+                        nombreEvento(e)
+                    ),
+
+                    elemento(
+                        "p",
+                        "",
+                        formatoFecha(e.fecha)
+                    ),
+
+                    elemento(
+                        "p",
+                        "",
+                        "Total: " + dinero(total)
+                    ),
+
+                    elemento(
+                        "p",
+                        "",
+                        "Recibido: " + dinero(recibido)
+                    ),
+
+                    elemento(
+                        "strong",
+                        "",
+                        "Pendiente: " + dinero(saldo)
+                    )
+
+                );
+
+                const barra = elemento(
+                    "div",
+                    "barra-progreso"
+                );
+
+                const progreso = elemento("div");
+
+                progreso.style.width =
+
+                    Math.max(
+
+                        0,
+
+                        Math.min(
+
+                            100,
+
+                            total > 0
+                                ? recibido / total * 100
+                                : 0
+
+                        )
+
+                    ) + "%";
+
+                barra.appendChild(progreso);
+
+                tarjeta.appendChild(barra);
+
+                const boton = elemento(
+
+                    "button",
+
+                    "btn-angelus w-100",
+
+                    "Registrar cobro"
+
+                );
+
+                boton.disabled =
+                    !sincronizado() || ocupado;
+
+                boton.onclick = () =>
+                    abrirFormulario("ingreso", e.id);
+
+                tarjeta.appendChild(boton);
+
+                lista.appendChild(tarjeta);
+
+            });
+
+        }
+
+        // INTEGRANTES POR PAGAR
+
+        function mostrarIntegrantes() {
+
+            const lista = $("listaIntegrantes");
+
+            lista.replaceChildren();
+
+            let cantidad = 0;
+
+            celebraciones.filter(e =>
+
+                e.estado !== "cancelada"
+
+            ).forEach(e => {
+
+                remuneraciones(e).forEach(i => {
+
+                    const pendiente =
+                        pendienteIntegrante(e, i);
+
+                    if (pendiente <= 0) return;
+
+                    cantidad++;
+
+                    const tarjeta = elemento(
+                        "article",
+                        "pendiente"
+                    );
+
+                    tarjeta.append(
+
+                        elemento(
+                            "h6",
+                            "",
+                            i.nombre || "Integrante"
+                        ),
+
+                        elemento(
+                            "p",
+                            "",
+                            nombreEvento(e)
+                        ),
+
+                        elemento(
+                            "p",
+                            "",
+                            formatoFecha(e.fecha)
+                        ),
+
+                        elemento(
+
+                            "p",
+
+                            "",
+
+                            "Remuneración: " +
+                            moneda(i.monto)
+
+                        ),
+
+                        elemento(
+
+                            "p",
+
+                            "",
+
+                            "Pagado: " +
+
+                            dinero(
+
+                                pagadoIntegrante(
+                                    e.id,
+                                    i.id
+                                )
+
+                            )
+
+                        ),
+
+                        elemento(
+
+                            "strong",
+
+                            "",
+
+                            "Pendiente: " +
+                            dinero(pendiente)
+
+                        )
+
+                    );
+
+                    const boton = elemento(
+
+                        "button",
+
+                        "btn-angelus w-100",
+
+                        "Registrar pago"
+
+                    );
+
+                    boton.disabled =
+                        !sincronizado() || ocupado;
+
+                    boton.onclick = () =>
+
+                        abrirFormulario(
+
+                            "integrante",
+
+                            e.id,
+
+                            i.id
+
+                        );
+
+                    tarjeta.appendChild(boton);
+
+                    lista.appendChild(tarjeta);
+
+                });
+
+            });
+
+            if (!cantidad) {
+
+                lista.appendChild(
+
+                    elemento(
+
+                        "div",
+
+                        "tarjeta vacio",
+
+                        "No hay remuneraciones pendientes."
+
+                    )
+
+                );
+
+            }
+
+        }
+
+        // ABRIR FORMULARIO
+
+        function abrirFormulario(
+            tipo,
+            eventoId = "",
+            integranteId = ""
+        ) {
+
+            if (!sincronizado() || ocupado) return;
+
+            modo = tipo;
+
+            $("formMovimiento").reset();
+
+            $("errorMovimiento").hidden = true;
+
+            $("fecha").value = fechaActual();
+
+            $("fecha").max = fechaActual();
+
+            $("campoTipoPago").hidden =
+                modo !== "ingreso";
+
+            $("campoBeneficiario").hidden =
+                modo !== "integrante";
+
+            $("campoCategoria").hidden =
+                modo !== "gasto";
+
+            $("campoConcepto").hidden =
+                modo !== "gasto";
+
+            $("concepto").required =
+                modo === "gasto";
+
+            $("celebracion").required =
+                modo !== "gasto";
+
+            $("beneficiario").required =
+                modo === "integrante";
+
+            $("tituloModal").textContent =
+
+                modo === "ingreso"
+
+                    ? "Registrar cobro"
+
+                    : modo === "gasto"
+
+                        ? "Registrar gasto"
+
+                        : "Pagar integrante";
+
+            const select = $("celebracion");
+
+            select.replaceChildren();
+
+            select.appendChild(
+
+                new Option(
+
+                    modo === "gasto"
+
+                        ? "Gasto general del coro"
+
+                        : "Selecciona una celebración",
+
+                    ""
+
+                )
+
+            );
+
+            celebraciones.filter(e => {
+
+                if (modo === "gasto") return true;
+
+                if (e.estado === "cancelada") return false;
+
+                if (modo === "ingreso") {
+
+                    return saldoEvento(e) > 0;
+
+                }
+
+                return remuneraciones(e).some(i =>
+
+                    pendienteIntegrante(e, i) > 0
+
+                );
+
+            }).forEach(e => {
+
+                select.appendChild(
+
+                    new Option(
+
+                        formatoFecha(e.fecha) +
+
+                        " · " +
+
+                        nombreEvento(e) +
+
+                        " · " +
+
+                        (e.clienteNombre || ""),
+
+                        e.id
+
+                    )
+
+                );
+
+            });
+
+            select.value = eventoId;
+
+            cargarBeneficiarios(integranteId);
+
+            actualizarResumenFormulario();
+
+            modal.show();
+
+        }
+
+        function cargarBeneficiarios(id = "") {
+
+            const select = $("beneficiario");
+
+            select.replaceChildren();
+
+            select.appendChild(
+
+                new Option(
+                    "Selecciona un integrante",
+                    ""
+                )
+
+            );
+
+            if (modo !== "integrante") return;
+
+            const evento = celebraciones.find(e =>
+
+                e.id === $("celebracion").value
+
+            );
+
+            if (!evento) return;
+
+            remuneraciones(evento).filter(i =>
+
+                pendienteIntegrante(evento, i) > 0
+
+            ).forEach(i => {
+
+                select.appendChild(
+
+                    new Option(i.nombre, i.id)
+
+                );
+
+            });
+
+            select.value = id;
+
+        }
+
+        function actualizarResumenFormulario() {
+
+            const evento = celebraciones.find(e =>
+
+                e.id === $("celebracion").value
+
+            );
+
+            $("resumenPago").hidden = true;
+
+            $("monto").readOnly = false;
+
+            $("monto").max = "10000000";
+
+            if (!evento || modo === "gasto") return;
+
+            let total = 0;
+
+            let recibido = 0;
+
+            if (modo === "ingreso") {
+
+                total = centavos(evento.total);
+
+                recibido = recibidoEvento(evento.id);
+
+            } else {
+
+                const integrante =
+                    remuneraciones(evento).find(i =>
+
+                        i.id === $("beneficiario").value
+
+                    );
+
+                if (!integrante) return;
+
+                total = centavos(integrante.monto);
+
+                recibido = pagadoIntegrante(
+
+                    evento.id,
+
+                    integrante.id
+
+                );
+
+            }
+
+            const pendiente = total - recibido;
+
+            $("resumenTotal").textContent =
+                dinero(total);
+
+            $("resumenRegistrado").textContent =
+                dinero(recibido);
+
+            $("resumenPendiente").textContent =
+                dinero(pendiente);
+
+            $("resumenPago").hidden = false;
+
+            $("monto").max =
+                String(pesos(Math.max(0, pendiente)));
+
+            if (modo === "ingreso") {
+
+                const tipo = $("tipoPago").value;
+
+                if (tipo === "liquidacion") {
+
+                    $("monto").value =
+                        pesos(pendiente).toFixed(2);
+
+                    $("monto").readOnly = true;
+
+                } else if (tipo === "anticipo") {
+
+                    const anticipo = Math.max(
+
+                        0,
+
+                        centavos(
+                            evento.anticipoRequerido
+                        ) - recibido
+
+                    );
+
+                    $("monto").value =
+
+                        pesos(
+
+                            Math.min(
+                                anticipo,
+                                pendiente
+                            )
+
+                        ).toFixed(2);
+
+                }
+
+            } else {
+
+                $("monto").value =
+                    pesos(pendiente).toFixed(2);
+
+            }
+
+        }
+
+        // DATOS DEL FORMULARIO
+
+        function obtenerDatosFormulario() {
+
+            const monto = centavos(
+                $("monto").value
+            );
+
+            const fecha = $("fecha").value;
+
+            if (monto <= 0 || monto > 1000000000) {
+
+                throw new Error(
+                    "Escribe un importe válido."
+                );
+
+            }
+
+            if (!fecha || fecha > fechaActual()) {
+
+                throw new Error(
+                    "La fecha del movimiento no es válida."
+                );
+
+            }
+
+            if (!$("confirmarMovimiento").checked) {
+
+                throw new Error(
+                    "Confirma que el movimiento se realizó."
+                );
+
+            }
+
+            return {
+
+                monto,
+
+                fecha,
+
+                celebracionId:
+                    $("celebracion").value,
+
+                beneficiarioId:
+                    $("beneficiario").value,
+
+                tipoPago:
+                    $("tipoPago").value,
+
+                categoria:
+                    $("categoria").value,
+
+                concepto:
+                    $("concepto").value.trim(),
+
+                metodo:
+                    $("metodo").value,
+
+                referencia:
+                    $("referencia").value.trim(),
+
+                observaciones:
+                    $("observaciones").value.trim()
+
+            };
+
+        }
+
+        // REGISTRAR COBRO
+        // Control compartido con contratos.html.
+
+        async function registrarCobro(datos) {
+
+            if (!datos.celebracionId) {
+
+                throw new Error(
+                    "Selecciona una celebración."
+                );
+
+            }
+
+            const eventoRef = doc(
+
+                db,
+
+                "celebraciones",
+
+                datos.celebracionId
+
+            );
+
+            const controlRef = doc(
+
+                db,
+
+                "pagosControl",
+
+                datos.celebracionId
+
+            );
+
+            const pagoRef = doc(
+                collection(db, "pagos")
+            );
+
+            const historialRef = doc(
+                collection(db, "historial")
+            );
+
+            const controlServidor =
+                await getDocFromServer(controlRef);
+
+            const revisionControl = Number(
+
+                controlServidor.data()?.revision || 0
+
+            );
+
+            const registros = await getDocsFromServer(
+
+                query(
+
+                    collection(db, "pagos"),
+
+                    where(
+
+                        "celebracionId",
+
+                        "==",
+
+                        datos.celebracionId
+
+                    )
+
+                )
+
+            );
+
+            const recibido = recibidoEvento(
+
+                datos.celebracionId,
+
+                registros.docs.map(d => d.data())
+
+            );
+
+            await runTransaction(
+
+                db,
+
+                async transaccion => {
+
+                    const control =
+                        await transaccion.get(controlRef);
+
+                    const evento =
+                        await transaccion.get(eventoRef);
+
+                    if (
+
+                        Number(
+                            control.data()?.revision || 0
+                        ) !== revisionControl
+
+                    ) {
+
+                        throw new Error(
+                            "Los pagos cambiaron. Revisa el saldo e inténtalo nuevamente."
+                        );
+
+                    }
+
+                    if (
+
+                        !evento.exists() ||
+
+                        evento.data().estado === "cancelada"
+
+                    ) {
+
+                        throw new Error(
+                            "La celebración no está disponible."
+                        );
+
+                    }
+
+                    const e = evento.data();
+
+                    const total = centavos(e.total);
+
+                    const saldo = total - recibido;
+
+                    if (
+
+                        datos.monto > saldo ||
+
+                        saldo <= 0
+
+                    ) {
+
+                        throw new Error(
+                            "El importe supera el saldo pendiente."
+                        );
+
+                    }
+
+                    if (
+
+                        datos.tipoPago === "liquidacion" &&
+
+                        datos.monto !== saldo
+
+                    ) {
+
+                        throw new Error(
+                            "La liquidación debe cubrir el saldo completo."
+                        );
+
+                    }
+
+                    if (datos.tipoPago === "anticipo") {
+
+                        const restanteAnticipo =
+
+                            centavos(
+                                e.anticipoRequerido
+                            ) - recibido;
+
+                        if (
+
+                            restanteAnticipo <= 0 ||
+
+                            datos.monto > restanteAnticipo
+
+                        ) {
+
+                            throw new Error(
+                                "El anticipo acordado ya está cubierto o el importe es excesivo. Utiliza abono."
+                            );
+
+                        }
+
+                    }
+
+                    const folio =
+
+                        "PAG-" +
+
+                        pagoRef.id.slice(0, 10)
+                            .toUpperCase();
+
+                    transaccion.set(pagoRef, {
+
+                        folio,
+
+                        celebracionId:
+                            datos.celebracionId,
+
+                        clienteId:
+                            e.clienteId || "",
+
+                        clienteNombre:
+                            e.clienteNombre || "",
+
+                        celebracionTipo:
+                            e.tipo || "",
+
+                        celebracionFecha:
+                            e.fecha || "",
+
+                        lugar:
+                            e.lugar || "",
+
+                        tipo:
+                            datos.tipoPago,
+
+                        metodo:
+                            datos.metodo,
+
+                        monto:
+                            pesos(datos.monto),
+
+                        fechaPago:
+                            datos.fecha,
+
+                        referencia:
+                            datos.referencia,
+
+                        recibidoDe:
+                            e.clienteNombre || "",
+
+                        observaciones:
+                            datos.observaciones,
+
+                        totalCelebracion:
+                            pesos(total),
+
+                        saldoAnterior:
+                            pesos(saldo),
+
+                        saldoPosterior:
+                            pesos(saldo - datos.monto),
+
+                        estado: "registrado",
+
+                        revision: 1,
+
+                        registradoPor:
+                            nombreUsuario(),
+
+                        registradoPorUid:
+                            usuario.uid,
+
+                        creadoEn:
+                            serverTimestamp()
+
+                    });
+
+                    transaccion.set(
+
+                        controlRef,
+
+                        {
+
+                            revision:
+                                revisionControl + 1,
+
+                            actualizadoEn:
+                                serverTimestamp()
+
+                        },
+
+                        { merge: true }
+
+                    );
+
+                    transaccion.set(historialRef, {
+
+                        modulo: "Finanzas",
+
+                        accion: "registrarCobro",
+
+                        descripcion: folio,
+
+                        movimientoId: pagoRef.id,
+
+                        usuario: nombreUsuario(),
+
+                        usuarioUid: usuario.uid,
+
+                        fecha: serverTimestamp()
+
+                    });
+
+                }
+
+            );
+
+        }
+
+        // REGISTRAR GASTO
+
+        async function registrarGasto(datos) {
+
+            if (!datos.concepto) {
+
+                throw new Error(
+                    "Escribe el concepto del gasto."
+                );
+
+            }
+
+            const gastoRef = doc(
+                collection(db, "finanzas")
+            );
+
+            const historialRef = doc(
+                collection(db, "historial")
+            );
+
+            await runTransaction(
+
+                db,
+
+                async transaccion => {
+
+                    let nombre = "";
+
+                    if (datos.celebracionId) {
+
+                        const evento = await transaccion.get(
+
+                            doc(
+
+                                db,
+
+                                "celebraciones",
+
+                                datos.celebracionId
+
+                            )
+
+                        );
+
+                        if (!evento.exists()) {
+
+                            throw new Error(
+                                "La celebración no existe."
+                            );
+
+                        }
+
+                        nombre = nombreEvento(
+                            evento.data()
+                        );
+
+                    }
+
+                    transaccion.set(gastoRef, {
+
+                        tipo: "gasto",
+
+                        direccion: "egreso",
+
+                        fecha: datos.fecha,
+
+                        concepto: datos.concepto,
+
+                        categoria: datos.categoria,
+
+                        monto: pesos(datos.monto),
+
+                        metodo: datos.metodo,
+
+                        referencia: datos.referencia,
+
+                        observaciones: datos.observaciones,
+
+                        celebracionId:
+                            datos.celebracionId,
+
+                        celebracionNombre:
+                            nombre,
+
+                        estado: "registrado",
+
+                        revision: 1,
+
+                        creadoPor:
+                            nombreUsuario(),
+
+                        creadoPorUid:
+                            usuario.uid,
+
+                        creadoEn:
+                            serverTimestamp()
+
+                    });
+
+                    transaccion.set(historialRef, {
+
+                        modulo: "Finanzas",
+
+                        accion: "registrarGasto",
+
+                        descripcion: datos.concepto,
+
+                        movimientoId: gastoRef.id,
+
+                        usuario: nombreUsuario(),
+
+                        usuarioUid: usuario.uid,
+
+                        fecha: serverTimestamp()
+
+                    });
+
+                }
+
+            );
+
+        }
+
+        // PAGAR INTEGRANTE
+
+        async function registrarPagoIntegrante(datos) {
+
+            if (
+
+                !datos.celebracionId ||
+
+                !datos.beneficiarioId
+
+            ) {
+
+                throw new Error(
+                    "Selecciona una celebración y un integrante."
+                );
+
+            }
+
+            const eventoRef = doc(
+
+                db,
+
+                "celebraciones",
+
+                datos.celebracionId
+
+            );
+
+            const controlRef = doc(
+
+                db,
+
+                "finanzasControl",
+
+                datos.celebracionId
+
+            );
+
+            const pagoRef = doc(
+                collection(db, "finanzas")
+            );
+
+            const historialRef = doc(
+                collection(db, "historial")
+            );
+
+            const controlServidor =
+                await getDocFromServer(controlRef);
+
+            const revision = Number(
+
+                controlServidor.data()?.revision || 0
+
+            );
+
+            const registros = await getDocsFromServer(
+
+                query(
+
+                    collection(db, "finanzas"),
+
+                    where(
+
+                        "celebracionId",
+
+                        "==",
+
+                        datos.celebracionId
+
+                    )
+
+                )
+
+            );
+
+            const pagado = pagadoIntegrante(
+
+                datos.celebracionId,
+
+                datos.beneficiarioId,
+
+                registros.docs.map(d => d.data())
+
+            );
+
+            await runTransaction(
+
+                db,
+
+                async transaccion => {
+
+                    const control =
+                        await transaccion.get(controlRef);
+
+                    const evento =
+                        await transaccion.get(eventoRef);
+
+                    if (
+
+                        Number(
+                            control.data()?.revision || 0
+                        ) !== revision
+
+                    ) {
+
+                        throw new Error(
+                            "Otro administrador modificó los pagos. Intenta nuevamente."
+                        );
+
+                    }
+
+                    if (
+
+                        !evento.exists() ||
+
+                        evento.data().estado === "cancelada"
+
+                    ) {
+
+                        throw new Error(
+                            "La celebración no está disponible."
+                        );
+
+                    }
+
+                    const e = evento.data();
+
+                    const integrante =
+                        remuneraciones(e).find(i =>
+
+                            i.id === datos.beneficiarioId
+
+                        );
+
+                    if (!integrante) {
+
+                        throw new Error(
+                            "El integrante ya no está asignado."
+                        );
+
+                    }
+
+                    const acordado =
+                        centavos(integrante.monto);
+
+                    const pendiente =
+                        acordado - pagado;
+
+                    if (
+
+                        pendiente <= 0 ||
+
+                        datos.monto > pendiente
+
+                    ) {
+
+                        throw new Error(
+                            "El pago supera la remuneración pendiente."
+                        );
+
+                    }
+
+                    transaccion.set(pagoRef, {
+
+                        tipo: "integrante",
+
+                        direccion: "egreso",
+
+                        fecha: datos.fecha,
+
+                        concepto:
+                            "Pago a " + integrante.nombre,
+
+                        categoria: "remuneracion",
+
+                        monto: pesos(datos.monto),
+
+                        metodo: datos.metodo,
+
+                        referencia: datos.referencia,
+
+                        observaciones: datos.observaciones,
+
+                        celebracionId:
+                            datos.celebracionId,
+
+                        celebracionNombre:
+                            nombreEvento(e),
+
+                        beneficiarioId:
+                            integrante.id,
+
+                        beneficiarioNombre:
+                            integrante.nombre,
+
+                        remuneracionAcordada:
+                            pesos(acordado),
+
+                        saldoAnterior:
+                            pesos(pendiente),
+
+                        saldoPosterior:
+                            pesos(pendiente - datos.monto),
+
+                        estado: "registrado",
+
+                        revision: 1,
+
+                        creadoPor:
+                            nombreUsuario(),
+
+                        creadoPorUid:
+                            usuario.uid,
+
+                        creadoEn:
+                            serverTimestamp()
+
+                    });
+
+                    transaccion.set(
+
+                        controlRef,
+
+                        {
+
+                            revision: revision + 1,
+
+                            actualizadoEn:
+                                serverTimestamp()
+
+                        },
+
+                        { merge: true }
+
+                    );
+
+                    transaccion.set(historialRef, {
+
+                        modulo: "Finanzas",
+
+                        accion: "pagarIntegrante",
+
+                        descripcion: integrante.nombre,
+
+                        movimientoId: pagoRef.id,
+
+                        usuario: nombreUsuario(),
+
+                        usuarioUid: usuario.uid,
+
+                        fecha: serverTimestamp()
+
+                    });
+
+                }
+
+            );
+
+        }
+
+        // GUARDAR MOVIMIENTO
+
+        $("formMovimiento").addEventListener(
+
+            "submit",
+
+            async evento => {
+
+                evento.preventDefault();
+
+                if (ocupado || !sincronizado()) return;
+
+                $("errorMovimiento").hidden = true;
+
+                ocupado = true;
+
+                actualizarConexion();
+
+                $("btnGuardar").textContent =
+                    "Guardando movimiento...";
+
+                try {
+
+                    const datos =
+                        obtenerDatosFormulario();
+
+                    if (modo === "ingreso") {
+
+                        await registrarCobro(datos);
+
+                    } else if (modo === "gasto") {
+
+                        await registrarGasto(datos);
+
+                    } else {
+
+                        await registrarPagoIntegrante(datos);
+
+                    }
+
+                    ocupado = false;
+
+                    modal.hide();
+
+                    mostrarAlerta(
+
+                        "Movimiento registrado correctamente.",
+
+                        "exito"
+
+                    );
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    $("errorMovimiento").textContent =
+
+                        error.message ||
+
+                        "No se pudo registrar el movimiento.";
+
+                    $("errorMovimiento").hidden = false;
+
+                    $("errorMovimiento").scrollIntoView({
+
+                        behavior: "smooth"
+
+                    });
+
+                } finally {
+
+                    ocupado = false;
+
+                    $("btnGuardar").innerHTML = `
+                        <i class="bi bi-check-lg me-2"></i>
+                        Guardar movimiento
+                    `;
+
+                    actualizarTodo();
+
+                }
+
+            }
+
+        );
+
+        // ANULAR MOVIMIENTO
+        // No elimina registros ni devuelve dinero.
+
+        async function anularMovimiento(movimiento) {
+
+            if (ocupado || !sincronizado()) return;
+
+            if (!confirm(
+
+                "¿Anular este registro? " +
+
+                "Utiliza esta opción únicamente para corregir un registro erróneo. " +
+
+                "La anulación no realiza una devolución de dinero."
+
+            )) return;
+
+            const motivo = prompt(
+                "Escribe el motivo de la anulación:"
+            );
+
+            if (!motivo?.trim()) return;
+
+            ocupado = true;
+
+            actualizarTodo();
+
+            try {
+
+                const referencia = doc(
+
+                    db,
+
+                    movimiento.origen,
+
+                    movimiento.id
+
+                );
+
+                const historial = doc(
+                    collection(db, "historial")
+                );
+
+                await runTransaction(
+
+                    db,
+
+                    async transaccion => {
+
+                        const actual =
+                            await transaccion.get(referencia);
+
+                        if (
+
+                            !actual.exists() ||
+
+                            actual.data().estado !== "registrado"
+
+                        ) {
+
+                            throw new Error(
+                                "El movimiento ya no está activo."
+                            );
+
+                        }
+
+                        const datos = actual.data();
+
+                        if (
+
+                            Number(datos.revision || 0) !==
+
+                            Number(movimiento.revision || 0)
+
+                        ) {
+
+                            throw new Error(
+                                "El movimiento fue modificado."
+                            );
+
+                        }
+
+                        let controlRef = null;
+
+                        let control = null;
+
+                        if (
+
+                            movimiento.origen === "pagos" &&
+
+                            datos.celebracionId
+
+                        ) {
+
+                            if (datos.tipo === "reembolso") {
+
+                                throw new Error(
+                                    "Los reembolsos anteriores requieren revisión manual."
+                                );
+
+                            }
+
+                            controlRef = doc(
+
+                                db,
+
+                                "pagosControl",
+
+                                datos.celebracionId
+
+                            );
+
+                            control =
+                                await transaccion.get(controlRef);
+
+                            const contratoControl =
+                                await transaccion.get(
+
+                                    doc(
+
+                                        db,
+
+                                        "contratosControl",
+
+                                        datos.celebracionId
+
+                                    )
+
+                                );
+
+                            if (
+
+                                contratoControl.data()
+                                    ?.contratoActivoId
+
+                            ) {
+
+                                throw new Error(
+                                    "Existe un contrato activo con recibo. Revisa y anula primero su registro si corresponde."
+                                );
+
+                            }
+
+                        } else if (
+
+                            datos.tipo === "integrante" &&
+
+                            datos.celebracionId
+
+                        ) {
+
+                            controlRef = doc(
+
+                                db,
+
+                                "finanzasControl",
+
+                                datos.celebracionId
+
+                            );
+
+                            control =
+                                await transaccion.get(controlRef);
+
+                        }
+
+                        transaccion.update(referencia, {
+
+                            estado: "anulado",
+
+                            motivoAnulacion:
+                                motivo.trim().slice(0, 500),
+
+                            revision:
+                                Number(datos.revision || 0) + 1,
+
+                            anuladoPorUid:
+                                usuario.uid,
+
+                            anuladoEn:
+                                serverTimestamp()
+
+                        });
+
+                        if (controlRef) {
+
+                            transaccion.set(
+
+                                controlRef,
+
+                                {
+
+                                    revision:
+
+                                        Number(
+
+                                            control.data()
+                                                ?.revision || 0
+
+                                        ) + 1,
+
+                                    actualizadoEn:
+                                        serverTimestamp()
+
+                                },
+
+                                { merge: true }
+
+                            );
+
+                        }
+
+                        transaccion.set(historial, {
+
+                            modulo: "Finanzas",
+
+                            accion: "anularMovimiento",
+
+                            descripcion:
+                                motivo.trim().slice(0, 500),
+
+                            movimientoId:
+                                movimiento.id,
+
+                            usuario:
+                                nombreUsuario(),
+
+                            usuarioUid:
+                                usuario.uid,
+
+                            fecha:
+                                serverTimestamp()
+
+                        });
+
+                    }
+
+                );
+
+                mostrarAlerta(
+
+                    "Registro anulado correctamente.",
+
+                    "exito"
+
+                );
+
+            } catch (error) {
+
+                mostrarAlerta(
+
+                    error.message,
+
+                    "error"
+
+                );
+
+            } finally {
+
+                ocupado = false;
+
+                actualizarTodo();
+
+            }
+
+        }
+
+        // PESTAÑAS
+
+        document.querySelectorAll(".pestana")
+            .forEach(boton => {
+
+                boton.addEventListener("click", () => {
+
+                    document.querySelectorAll(".pestana")
+                        .forEach(b => {
+
+                            b.classList.remove("activa");
+
+                        });
+
+                    boton.classList.add("activa");
+
+                    const seccion =
+                        boton.dataset.seccion;
+
+                    $("seccionMovimientos").hidden =
+                        seccion !== "movimientos";
+
+                    $("seccionCobros").hidden =
+                        seccion !== "cobros";
+
+                    $("seccionIntegrantes").hidden =
+                        seccion !== "integrantes";
+
+                });
+
+            });
+
+        // ACTUALIZAR INTERFAZ
+
+        function actualizarTodo() {
+
+            actualizarConexion();
+
+            if (!cargado()) return;
+
+            try {
+
+                actualizarResumen();
+
+                mostrarMovimientos();
+
+                mostrarCobros();
+
+                mostrarIntegrantes();
+
+            } catch (error) {
+
+                console.error(error);
+
+                $("avisoConexion").hidden = false;
+
+                $("avisoConexion").textContent =
+                    "Hay registros financieros que necesitan revisión.";
+
+            }
+
+        }
+
+        // EVENTOS
+
+        $("btnIngreso").onclick = () =>
+            abrirFormulario("ingreso");
+
+        $("btnGasto").onclick = () =>
+            abrirFormulario("gasto");
+
+        $("btnIntegrante").onclick = () =>
+            abrirFormulario("integrante");
+
+        $("celebracion").addEventListener(
+
+            "change",
+
+            () => {
+
+                $("monto").value = "";
+
+                cargarBeneficiarios();
+
+                actualizarResumenFormulario();
+
+            }
+
+        );
+
+        $("beneficiario").addEventListener(
+
+            "change",
+
+            actualizarResumenFormulario
+
+        );
+
+        $("tipoPago").addEventListener(
+
+            "change",
+
+            () => {
+
+                $("monto").value = "";
+
+                actualizarResumenFormulario();
+
+            }
+
+        );
+
+        $("mes").addEventListener(
+
+            "change",
+
+            actualizarTodo
+
+        );
+
+        $("buscar").addEventListener(
+
+            "input",
+
+            mostrarMovimientos
+
+        );
+
+        $("filtroMovimiento").addEventListener(
+
+            "change",
+
+            mostrarMovimientos
+
+        );
+
+        $("modalMovimiento").addEventListener(
+
+            "hide.bs.modal",
+
+            evento => {
+
+                if (ocupado) {
+
+                    evento.preventDefault();
+
+                }
+
+            }
+
+        );
+
+        window.addEventListener(
+            "online",
+            actualizarTodo
+        );
+
+        window.addEventListener(
+            "offline",
+            actualizarTodo
+        );
+
+        // INICIALIZACIÓN
+
+        protegerPagina(cuenta => {
+
+            if (iniciado) return;
+
+            iniciado = true;
+
+            usuario = cuenta;
+
+            iniciarApp("Finanzas");
+
+            $("mes").value =
+                fechaActual().slice(0, 7);
+
+            const detener = [];
+
+            colecciones.forEach(nombre => {
+
+                detener.push(
+
+                    onSnapshot(
+
+                        collection(db, nombre),
+
+                        { includeMetadataChanges: true },
+
+                        snapshot => {
+
+                            const datos = snapshot.docs.map(d => ({
+
+                                ...d.data(),
+
+                                id: d.id
+
+                            }));
+
+                            if (nombre === "celebraciones") {
+
+                                celebraciones = datos;
+
+                            }
+
+                            if (nombre === "pagos") {
+
+                                pagos = datos;
+
+                            }
+
+                            if (nombre === "finanzas") {
+
+                                finanzas = datos;
+
+                            }
+
+                            estados[nombre] = {
+
+                                cargado: true,
+
+                                servidor:
+
+                                    !snapshot.metadata.fromCache &&
+
+                                    !snapshot.metadata.hasPendingWrites,
+
+                                error: false
+
+                            };
+
+                            actualizarTodo();
+
+                            if (
+
+                                !parametrosProcesados &&
+
+                                sincronizado()
+
+                            ) {
+
+                                parametrosProcesados = true;
+
+                                const parametros =
+                                    new URLSearchParams(
+                                        location.search
+                                    );
+
+                                const id = parametros.get(
+                                    "celebracionId"
+                                );
+
+                                if (id) {
+
+                                    const evento =
+                                        celebraciones.find(e =>
+
+                                            e.id === id
+
+                                        );
+
+                                    if (
+
+                                        evento &&
+
+                                        evento.estado !== "cancelada" &&
+
+                                        saldoEvento(evento) > 0
+
+                                    ) {
+
+                                        abrirFormulario(
+                                            "ingreso",
+                                            id
+                                        );
+
+                                    }
+
+                                }
+
+                            }
+
+                        },
+
+                        error => {
+
+                            console.error(error);
+
+                            estados[nombre] = {
+
+                                cargado:
+                                    estados[nombre]?.cargado ||
+                                    false,
+
+                                servidor: false,
+
+                                error: true
+
+                            };
+
+                            actualizarTodo();
+
+                        }
+
+                    )
+
+                );
+
+            });
+
+            window.addEventListener(
+
+                "pagehide",
+
+                evento => {
+
+                    if (evento.persisted) return;
+
+                    detener.forEach(
+                        funcion => funcion()
+                    );
+
+                }
+
+            );
+
+        });
+
+    </script>
+
+</body>
+
+</html>

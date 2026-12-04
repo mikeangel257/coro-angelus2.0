@@ -1,0 +1,1883 @@
+
+<!DOCTYPE html>
+<html lang="es-MX">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="theme-color" content="#06152D">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <title>Coro Angelus | Integrantes</title>
+
+    <link rel="icon" href="logo.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+
+        .app-contenido {
+            max-width: 480px;
+            padding: 18px 15px;
+        }
+
+        .header-contenido {
+            max-width: 480px;
+        }
+
+        .nav-inferior {
+            max-width: 480px;
+            width: 100%;
+            left: 50%;
+            right: auto;
+            transform: translateX(-50%);
+        }
+
+        .estadisticas {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .integrante {
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-radius: 18px;
+            padding: 17px;
+            margin-bottom: 13px;
+            box-shadow: var(--sombra);
+        }
+
+        .integrante-cabecera {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .integrante-avatar {
+            width: 58px;
+            height: 58px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: var(--azul);
+            color: var(--dorado);
+            font-size: 22px;
+            font-weight: 700;
+            border-radius: 50%;
+        }
+
+        .integrante-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .integrante-info h5 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .integrante-info p {
+            color: var(--secundario);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .integrante-dato {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--secundario);
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .integrante-dato i {
+            color: var(--dorado);
+        }
+
+        .pago-integrante {
+            background: var(--fondo);
+            border: 1px solid var(--borde);
+            border-radius: 13px;
+            padding: 13px;
+            margin-top: 15px;
+        }
+
+        .pago-integrante small {
+            display: block;
+            color: var(--secundario);
+            font-size: 11px;
+        }
+
+        .pago-integrante strong {
+            display: block;
+            font-size: 21px;
+            margin-top: 4px;
+        }
+
+        .integrante-acciones {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .accion {
+            background: var(--fondo);
+            border: 1px solid var(--borde);
+            color: var(--texto);
+            border-radius: 12px;
+            padding: 10px 3px;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: center;
+            min-height: 48px;
+        }
+
+        .accion i {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .accion-whatsapp {
+            color: var(--verde);
+        }
+
+        .modal-dialog {
+            width: 100%;
+            max-width: 480px;
+            height: 100%;
+            margin: auto;
+        }
+
+        .modal-content {
+            height: 100%;
+            border-radius: 0;
+        }
+
+        .modal-header {
+            border-radius: 0;
+        }
+
+        .modal-body {
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding-bottom: calc(
+                15px + env(safe-area-inset-bottom)
+            );
+        }
+
+        .aviso-datos {
+            background: rgba(212,175,55,.12);
+            border: 1px solid rgba(212,175,55,.35);
+            border-radius: 13px;
+            padding: 13px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+    </style>
+
+</head>
+
+<body class="app" style="visibility:hidden">
+
+    <div id="encabezado"></div>
+
+    <main class="app-contenido aparecer">
+
+        <h1 class="titulo-pagina">
+            Integrantes
+        </h1>
+
+        <p class="subtitulo-pagina">
+            Administra a los músicos y cantantes del coro.
+        </p>
+
+        <button id="btnNuevo"
+                class="btn-angelus w-100 mb-3"
+                disabled>
+
+            <i class="bi bi-person-plus me-2"></i>
+            Agregar integrante
+
+        </button>
+
+        <div class="aviso-datos" id="avisoDatos">
+
+            Cargando integrantes...
+
+        </div>
+
+        <section class="estadisticas">
+
+            <div class="estadistica">
+
+                <i class="bi bi-people"></i>
+
+                <h3 id="totalIntegrantes">—</h3>
+
+                <p>Integrantes registrados</p>
+
+            </div>
+
+            <div class="estadistica">
+
+                <i class="bi bi-person-check"></i>
+
+                <h3 id="totalActivos">—</h3>
+
+                <p>Integrantes activos</p>
+
+            </div>
+
+        </section>
+
+        <div class="buscador">
+
+            <i class="bi bi-search"></i>
+
+            <input type="search"
+                   id="buscar"
+                   class="form-control"
+                   placeholder="Buscar integrante...">
+
+        </div>
+
+        <select id="filtro"
+                class="form-select mb-3">
+
+            <option value="activos">
+                Integrantes activos
+            </option>
+
+            <option value="todos">
+                Todos los integrantes
+            </option>
+
+            <option value="inactivos">
+                Integrantes archivados
+            </option>
+
+        </select>
+
+        <section id="listaIntegrantes">
+
+            <div class="cargando">
+
+                <div class="spinner-angelus"></div>
+
+                <small class="mt-3">
+                    Cargando información...
+                </small>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="navegacion"></div>
+
+    <!-- FORMULARIO -->
+
+    <div class="modal fade"
+         id="modalIntegrante"
+         tabindex="-1"
+         aria-labelledby="tituloModal">
+
+        <div class="modal-dialog modal-dialog-scrollable">
+
+            <form class="modal-content"
+                  id="formIntegrante">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title"
+                        id="tituloModal">
+
+                        Agregar integrante
+
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <input type="hidden"
+                           id="integranteId">
+
+                    <div class="mb-3">
+
+                        <label for="nombre"
+                               class="form-label">
+
+                            Nombre completo *
+
+                        </label>
+
+                        <input type="text"
+                               id="nombre"
+                               class="form-control"
+                               maxlength="150"
+                               autocomplete="name"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="telefono"
+                               class="form-label">
+
+                            Teléfono
+
+                        </label>
+
+                        <input type="tel"
+                               id="telefono"
+                               class="form-control"
+                               autocomplete="tel"
+                               maxlength="25"
+                               placeholder="10 dígitos">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="correo"
+                               class="form-label">
+
+                            Correo electrónico
+
+                        </label>
+
+                        <input type="email"
+                               id="correo"
+                               class="form-control"
+                               maxlength="150">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="rol"
+                               class="form-label">
+
+                            Función dentro del coro *
+
+                        </label>
+
+                        <select id="rol"
+                                class="form-select"
+                                required>
+
+                            <option value="musico">
+                                Músico
+                            </option>
+
+                            <option value="cantante">
+                                Cantante
+                            </option>
+
+                            <option value="ambos">
+                                Músico y cantante
+                            </option>
+
+                            <option value="director">
+                                Director musical
+                            </option>
+
+                            <option value="tecnico">
+                                Técnico de sonido
+                            </option>
+
+                            <option value="otro">
+                                Otro
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="especialidad"
+                               class="form-label">
+
+                            Instrumento o especialidad
+
+                        </label>
+
+                        <input type="text"
+                               id="especialidad"
+                               class="form-control"
+                               maxlength="150"
+                               placeholder="Ej. Piano, violín, soprano">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="tipoVoz"
+                               class="form-label">
+
+                            Tipo de voz
+
+                        </label>
+
+                        <input type="text"
+                               id="tipoVoz"
+                               class="form-control"
+                               list="tiposVoz"
+                               maxlength="100"
+                               placeholder="Opcional">
+
+                        <datalist id="tiposVoz">
+
+                            <option value="Soprano">
+                            <option value="Mezzosoprano">
+                            <option value="Contralto">
+                            <option value="Tenor">
+                            <option value="Barítono">
+                            <option value="Bajo">
+
+                        </datalist>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="municipio"
+                               class="form-label">
+
+                            Municipio
+
+                        </label>
+
+                        <input type="text"
+                               id="municipio"
+                               class="form-control"
+                               maxlength="100">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="fechaIngreso"
+                               class="form-label">
+
+                            Fecha de incorporación
+
+                        </label>
+
+                        <input type="date"
+                               id="fechaIngreso"
+                               class="form-control">
+
+                    </div>
+
+                    <hr>
+
+                    <h5 class="seccion-titulo">
+                        Remuneración
+                    </h5>
+
+                    <div class="mb-3">
+
+                        <label for="tipoPago"
+                               class="form-label">
+
+                            Modalidad de pago
+
+                        </label>
+
+                        <select id="tipoPago"
+                                class="form-select">
+
+                            <option value="celebracion">
+                                Por celebración
+                            </option>
+
+                            <option value="hora">
+                                Por hora
+                            </option>
+
+                            <option value="personalizado">
+                                Acuerdo personalizado
+                            </option>
+
+                            <option value="voluntario">
+                                Sin remuneración
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3" id="campoMonto">
+
+                        <label for="montoPago"
+                               class="form-label"
+                               id="labelMonto">
+
+                            Pago habitual por celebración
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                $
+                            </span>
+
+                            <input type="number"
+                                   id="montoPago"
+                                   class="form-control"
+                                   inputmode="decimal"
+                                   min="0"
+                                   max="1000000"
+                                   step="0.01"
+                                   value="0">
+
+                            <span class="input-group-text">
+                                MXN
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3"
+                         id="campoAcuerdo">
+
+                        <label for="acuerdoPago"
+                               class="form-label">
+
+                            Acuerdo de pago
+
+                        </label>
+
+                        <textarea id="acuerdoPago"
+                                  class="form-control"
+                                  maxlength="500"
+                                  placeholder="Condiciones acordadas..."></textarea>
+
+                    </div>
+
+                    <div class="aviso-datos">
+
+                        <i class="bi bi-info-circle me-1"></i>
+
+                        La remuneración podrá modificarse
+                        individualmente al registrar cada
+                        celebración.
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="observaciones"
+                               class="form-label">
+
+                            Observaciones privadas
+
+                        </label>
+
+                        <textarea id="observaciones"
+                                  class="form-control"
+                                  maxlength="1000"></textarea>
+
+                    </div>
+
+                    <div class="form-check form-switch mb-3">
+
+                        <input type="checkbox"
+                               id="activo"
+                               class="form-check-input"
+                               checked>
+
+                        <label for="activo"
+                               class="form-check-label">
+
+                            Integrante activo
+
+                        </label>
+
+                    </div>
+
+                    <div id="errorFormulario"
+                         class="alert alert-danger d-none"
+                         role="alert">
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="submit"
+                            id="btnGuardar"
+                            class="btn-angelus w-100">
+
+                        <i class="bi bi-check-lg me-2"></i>
+                        Guardar integrante
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module">
+
+        import { db } from "./firebase.js";
+
+        import {
+            protegerPagina,
+            obtenerUsuario,
+            obtenerNombre
+        } from "./auth.js";
+
+        import {
+            iniciarApp,
+            normalizar,
+            moneda,
+            fechaActual,
+            mostrarAlerta
+        } from "./app.js";
+
+        import {
+            collection,
+            doc,
+            onSnapshot,
+            runTransaction,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+        const $ = id => document.getElementById(id);
+
+        let integrantes = [];
+
+        let cargados = false;
+
+        let sincronizado = false;
+
+        let errorDatos = false;
+
+        let guardando = false;
+
+        let revisionEdicion = 0;
+
+        const modal = new bootstrap.Modal(
+            $("modalIntegrante")
+        );
+
+        const roles = {
+
+            musico: "Músico",
+
+            cantante: "Cantante",
+
+            ambos: "Músico y cantante",
+
+            director: "Director musical",
+
+            tecnico: "Técnico de sonido",
+
+            otro: "Otro"
+
+        };
+
+        const tiposPago = {
+
+            celebracion: "Por celebración",
+
+            hora: "Por hora",
+
+            personalizado: "Acuerdo personalizado",
+
+            voluntario: "Sin remuneración"
+
+        };
+
+        // FUNCIONES GENERALES
+
+        function elemento(etiqueta, clase, texto) {
+
+            const nodo = document.createElement(etiqueta);
+
+            if (clase) nodo.className = clase;
+
+            if (texto !== undefined) {
+
+                nodo.textContent = texto;
+
+            }
+
+            return nodo;
+
+        }
+
+        function iniciales(nombre) {
+
+            return String(nombre || "Integrante")
+                .trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map(p => p.charAt(0).toUpperCase())
+                .join("");
+
+        }
+
+        function normalizarTelefono(telefono) {
+
+            const texto = String(telefono || "").trim();
+
+            const digitos = texto.replace(/\D/g, "");
+
+            if (digitos.length === 10) {
+
+                return "52" + digitos;
+
+            }
+
+            if (
+                digitos.length === 12 &&
+                digitos.startsWith("52")
+            ) {
+
+                return digitos;
+
+            }
+
+            if (
+                texto.startsWith("+") &&
+                digitos.length >= 8 &&
+                digitos.length <= 15
+            ) {
+
+                return digitos;
+
+            }
+
+            return "";
+
+        }
+
+        function puedeGuardar() {
+
+            return navigator.onLine &&
+                sincronizado &&
+                !errorDatos &&
+                !guardando;
+
+        }
+
+        // CONEXIÓN
+
+        function actualizarConexion() {
+
+            $("btnNuevo").disabled = !puedeGuardar();
+
+            $("btnGuardar").disabled = !puedeGuardar();
+
+            const aviso = $("avisoDatos");
+
+            aviso.hidden = false;
+
+            if (errorDatos) {
+
+                aviso.textContent =
+                    "No se pudieron consultar los integrantes.";
+
+            } else if (!cargados) {
+
+                aviso.textContent =
+                    "Cargando información...";
+
+            } else if (
+                !navigator.onLine ||
+                !sincronizado
+            ) {
+
+                aviso.textContent =
+                    "Mostrando datos guardados. Los cambios requieren internet.";
+
+            } else {
+
+                aviso.hidden = true;
+
+            }
+
+        }
+
+        // MODALIDAD DE PAGO
+
+        function actualizarTipoPago() {
+
+            const tipo = $("tipoPago").value;
+
+            const mostrarMonto =
+                tipo === "celebracion" ||
+                tipo === "hora";
+
+            $("campoMonto").hidden = !mostrarMonto;
+
+            $("montoPago").disabled = !mostrarMonto;
+
+            $("montoPago").required = mostrarMonto;
+
+            $("labelMonto").textContent =
+                tipo === "hora"
+                    ? "Pago habitual por hora"
+                    : "Pago habitual por celebración";
+
+            $("campoAcuerdo").hidden =
+                tipo === "voluntario";
+
+            $("acuerdoPago").disabled =
+                tipo === "voluntario";
+
+        }
+
+        $("tipoPago").addEventListener(
+            "change",
+            actualizarTipoPago
+        );
+
+        // MOSTRAR INTEGRANTES
+
+        function mostrarIntegrantes() {
+
+            actualizarConexion();
+
+            if (!cargados) {
+
+                if (errorDatos) {
+
+                    $("listaIntegrantes").textContent =
+                        "No se pudieron cargar los integrantes.";
+
+                }
+
+                return;
+
+            }
+
+            $("totalIntegrantes").textContent =
+                integrantes.length;
+
+            $("totalActivos").textContent =
+                integrantes.filter(
+                    i => i.activo !== false
+                ).length;
+
+            const busqueda = normalizar(
+                $("buscar").value
+            );
+
+            const filtro = $("filtro").value;
+
+            const resultados = integrantes.filter(i => {
+
+                const texto = normalizar([
+
+                    i.nombre,
+
+                    i.telefono,
+
+                    i.especialidad,
+
+                    i.tipoVoz,
+
+                    roles[i.rol] || i.rol
+
+                ].join(" "));
+
+                if (!texto.includes(busqueda)) {
+                    return false;
+                }
+
+                if (
+                    filtro === "activos" &&
+                    i.activo === false
+                ) return false;
+
+                if (
+                    filtro === "inactivos" &&
+                    i.activo !== false
+                ) return false;
+
+                return true;
+
+            }).sort((a, b) =>
+
+                String(a.nombre || "").localeCompare(
+                    String(b.nombre || ""),
+                    "es"
+                )
+
+            );
+
+            const lista = $("listaIntegrantes");
+
+            lista.replaceChildren();
+
+            if (!resultados.length) {
+
+                const vacio = elemento(
+                    "div",
+                    "tarjeta vacio"
+                );
+
+                vacio.append(
+
+                    elemento(
+                        "i",
+                        "bi bi-people"
+                    ),
+
+                    elemento(
+                        "h5",
+                        "",
+                        "No hay integrantes"
+                    ),
+
+                    elemento(
+                        "p",
+                        "",
+                        "Agrega integrantes o modifica la búsqueda."
+                    )
+
+                );
+
+                lista.appendChild(vacio);
+
+                return;
+
+            }
+
+            resultados.forEach(integrante => {
+
+                lista.appendChild(
+                    crearTarjeta(integrante)
+                );
+
+            });
+
+        }
+
+        // TARJETA
+
+        function crearTarjeta(integrante) {
+
+            const tarjeta = elemento(
+                "article",
+                "integrante"
+            );
+
+            const cabecera = elemento(
+                "div",
+                "integrante-cabecera"
+            );
+
+            const avatar = elemento(
+
+                "div",
+
+                "integrante-avatar",
+
+                iniciales(integrante.nombre)
+
+            );
+
+            const info = elemento(
+                "div",
+                "integrante-info"
+            );
+
+            info.append(
+
+                elemento(
+                    "h5",
+                    "",
+                    integrante.nombre
+                ),
+
+                elemento(
+                    "p",
+                    "",
+                    roles[integrante.rol] ||
+                    integrante.rol ||
+                    "Integrante"
+                )
+
+            );
+
+            cabecera.append(avatar, info);
+
+            tarjeta.appendChild(cabecera);
+
+            const activo =
+                integrante.activo !== false;
+
+            tarjeta.appendChild(
+
+                elemento(
+
+                    "span",
+
+                    activo
+                        ? "estado estado-confirmada mb-3"
+                        : "estado estado-cancelada mb-3",
+
+                    activo
+                        ? "Activo"
+                        : "Archivado"
+
+                )
+
+            );
+
+            function agregarDato(icono, texto) {
+
+                if (!texto) return;
+
+                const dato = elemento(
+                    "div",
+                    "integrante-dato"
+                );
+
+                dato.append(
+
+                    elemento("i", "bi " + icono),
+
+                    elemento("span", "", texto)
+
+                );
+
+                tarjeta.appendChild(dato);
+
+            }
+
+            agregarDato(
+                "bi-music-note-beamed",
+                integrante.especialidad
+            );
+
+            agregarDato(
+                "bi-mic",
+                integrante.tipoVoz
+            );
+
+            agregarDato(
+                "bi-telephone",
+                integrante.telefono
+            );
+
+            agregarDato(
+                "bi-envelope",
+                integrante.correo
+            );
+
+            agregarDato(
+                "bi-geo-alt",
+                integrante.municipio
+            );
+
+            const pago = elemento(
+                "div",
+                "pago-integrante"
+            );
+
+            const tipo = integrante.tipoPago ||
+                "celebracion";
+
+            pago.appendChild(
+
+                elemento(
+                    "small",
+                    "",
+                    tiposPago[tipo] || tipo
+                )
+
+            );
+
+            let textoPago;
+
+            if (tipo === "personalizado") {
+
+                textoPago = "Por acordar";
+
+            } else if (tipo === "voluntario") {
+
+                textoPago = "Sin remuneración";
+
+            } else {
+
+                textoPago = moneda(
+                    integrante.montoPago || 0
+                );
+
+                if (tipo === "hora") {
+
+                    textoPago += " / hora";
+
+                }
+
+            }
+
+            pago.appendChild(
+
+                elemento(
+                    "strong",
+                    "",
+                    textoPago
+                )
+
+            );
+
+            if (
+                integrante.acuerdoPago &&
+                tipo !== "voluntario"
+            ) {
+
+                pago.appendChild(
+
+                    elemento(
+                        "small",
+                        "mt-2",
+                        integrante.acuerdoPago
+                    )
+
+                );
+
+            }
+
+            tarjeta.appendChild(pago);
+
+            const acciones = elemento(
+                "div",
+                "integrante-acciones"
+            );
+
+            const editar = elemento(
+                "button",
+                "accion"
+            );
+
+            editar.innerHTML =
+                '<i class="bi bi-pencil"></i>Editar';
+
+            editar.disabled = !puedeGuardar();
+
+            editar.onclick = () =>
+                abrirFormulario(integrante);
+
+            const archivar = elemento(
+                "button",
+                "accion"
+            );
+
+            archivar.innerHTML = activo
+
+                ? '<i class="bi bi-archive"></i>Archivar'
+
+                : '<i class="bi bi-check-circle"></i>Reactivar';
+
+            archivar.disabled = !puedeGuardar();
+
+            archivar.onclick = () =>
+                modificarEstado(integrante);
+
+            acciones.append(editar, archivar);
+
+            const numero = normalizarTelefono(
+                integrante.telefono
+            );
+
+            if (numero) {
+
+                const whatsapp = elemento(
+                    "a",
+                    "accion accion-whatsapp"
+                );
+
+                whatsapp.href =
+                    "https://wa.me/" + numero;
+
+                whatsapp.target = "_blank";
+
+                whatsapp.rel = "noopener noreferrer";
+
+                whatsapp.innerHTML =
+                    '<i class="bi bi-whatsapp"></i>WhatsApp';
+
+                acciones.appendChild(whatsapp);
+
+            }
+
+            tarjeta.appendChild(acciones);
+
+            return tarjeta;
+
+        }
+
+        // ABRIR FORMULARIO
+
+        function abrirFormulario(integrante = null) {
+
+            if (!puedeGuardar()) {
+
+                mostrarAlerta(
+                    "Necesitas conexión a internet.",
+                    "advertencia"
+                );
+
+                return;
+
+            }
+
+            $("formIntegrante").reset();
+
+            $("errorFormulario")
+                .classList.add("d-none");
+
+            $("integranteId").value =
+                integrante?.id || "";
+
+            const campos = [
+
+                "nombre",
+
+                "telefono",
+
+                "correo",
+
+                "especialidad",
+
+                "tipoVoz",
+
+                "municipio",
+
+                "acuerdoPago",
+
+                "observaciones"
+
+            ];
+
+            campos.forEach(campo => {
+
+                $(campo).value =
+                    integrante?.[campo] || "";
+
+            });
+
+            $("rol").value =
+                roles[integrante?.rol]
+                    ? integrante.rol
+                    : "musico";
+
+            $("tipoPago").value =
+                tiposPago[integrante?.tipoPago]
+                    ? integrante.tipoPago
+                    : "celebracion";
+
+            $("fechaIngreso").value =
+                integrante
+                    ? integrante.fechaIngreso || ""
+                    : fechaActual();
+
+            $("montoPago").value =
+                integrante?.montoPago || 0;
+
+            $("activo").checked =
+                integrante?.activo !== false;
+
+            revisionEdicion = Number(
+                integrante?.revision || 0
+            );
+
+            $("tituloModal").textContent =
+                integrante
+                    ? "Editar integrante"
+                    : "Agregar integrante";
+
+            actualizarTipoPago();
+
+            modal.show();
+
+        }
+
+        // GUARDAR INTEGRANTE
+
+        $("formIntegrante").addEventListener(
+            "submit",
+            async evento => {
+
+                evento.preventDefault();
+
+                if (!puedeGuardar()) return;
+
+                const id = $("integranteId").value;
+
+                const nombre = $("nombre").value.trim();
+
+                const telefono = $("telefono").value.trim();
+
+                const numero = normalizarTelefono(telefono);
+
+                const tipoPago = $("tipoPago").value;
+
+                const montoPago = [
+
+                    "personalizado",
+
+                    "voluntario"
+
+                ].includes(tipoPago)
+
+                    ? 0
+
+                    : Number($("montoPago").value);
+
+                const error = $("errorFormulario");
+
+                error.classList.add("d-none");
+
+                if (!nombre) {
+
+                    error.textContent =
+                        "Escribe el nombre del integrante.";
+
+                    error.classList.remove("d-none");
+
+                    return;
+
+                }
+
+                if (telefono && !numero) {
+
+                    error.textContent =
+                        "Escribe un teléfono válido.";
+
+                    error.classList.remove("d-none");
+
+                    return;
+
+                }
+
+                if (
+                    !Number.isFinite(montoPago) ||
+                    montoPago < 0 ||
+                    montoPago > 1000000
+                ) {
+
+                    error.textContent =
+                        "La remuneración no es válida.";
+
+                    error.classList.remove("d-none");
+
+                    return;
+
+                }
+
+                const duplicado = integrantes.find(i =>
+
+                    i.id !== id &&
+                    normalizar(i.nombre) === normalizar(nombre)
+
+                );
+
+                if (duplicado) {
+
+                    if (!confirm(
+                        "Ya existe un integrante con este nombre. ¿Deseas continuar?"
+                    )) return;
+
+                }
+
+                const datosFormulario = {
+
+                    nombre,
+
+                    nombreNormalizado:
+                        normalizar(nombre),
+
+                    telefono,
+
+                    telefonoNormalizado:
+                        numero,
+
+                    correo:
+                        $("correo").value.trim(),
+
+                    rol:
+                        $("rol").value,
+
+                    especialidad:
+                        $("especialidad").value.trim(),
+
+                    tipoVoz:
+                        $("tipoVoz").value.trim(),
+
+                    municipio:
+                        $("municipio").value.trim(),
+
+                    fechaIngreso:
+                        $("fechaIngreso").value,
+
+                    tipoPago,
+
+                    montoPago:
+                        Math.round(montoPago * 100) / 100,
+
+                    acuerdoPago:
+                        tipoPago === "voluntario"
+                            ? ""
+                            : $("acuerdoPago").value.trim(),
+
+                    observaciones:
+                        $("observaciones").value.trim(),
+
+                    activo:
+                        $("activo").checked
+
+                };
+
+                const revision = revisionEdicion;
+
+                guardando = true;
+
+                mostrarIntegrantes();
+
+                $("btnGuardar").textContent =
+                    "Guardando...";
+
+                try {
+
+                    const usuario = obtenerUsuario();
+
+                    const referencia = id
+
+                        ? doc(db, "integrantes", id)
+
+                        : doc(collection(db, "integrantes"));
+
+                    const historial = doc(
+                        collection(db, "historial")
+                    );
+
+                    await runTransaction(
+                        db,
+                        async transaccion => {
+
+                            if (id) {
+
+                                const actual =
+                                    await transaccion.get(
+                                        referencia
+                                    );
+
+                                if (!actual.exists()) {
+
+                                    throw new Error(
+                                        "El integrante ya no existe."
+                                    );
+
+                                }
+
+                                if (
+                                    Number(
+                                        actual.data().revision || 0
+                                    ) !== revision
+                                ) {
+
+                                    throw new Error(
+                                        "Otro administrador modificó este integrante. Vuelve a abrir el formulario."
+                                    );
+
+                                }
+
+                            }
+
+                            const datos = {
+
+                                ...datosFormulario,
+
+                                revision:
+                                    revision + 1,
+
+                                actualizadoEn:
+                                    serverTimestamp(),
+
+                                actualizadoPor:
+                                    obtenerNombre(),
+
+                                actualizadoPorUid:
+                                    usuario.uid
+
+                            };
+
+                            if (id) {
+
+                                transaccion.update(
+                                    referencia,
+                                    datos
+                                );
+
+                            } else {
+
+                                transaccion.set(
+                                    referencia,
+                                    {
+
+                                        ...datos,
+
+                                        creadoEn:
+                                            serverTimestamp(),
+
+                                        creadoPor:
+                                            obtenerNombre(),
+
+                                        creadoPorUid:
+                                            usuario.uid
+
+                                    }
+                                );
+
+                            }
+
+                            transaccion.set(historial, {
+
+                                modulo: "Integrantes",
+
+                                accion: id
+                                    ? "editar"
+                                    : "registrar",
+
+                                descripcion: nombre,
+
+                                integranteId:
+                                    referencia.id,
+
+                                usuario:
+                                    obtenerNombre(),
+
+                                usuarioUid:
+                                    usuario.uid,
+
+                                fecha:
+                                    serverTimestamp()
+
+                            });
+
+                        }
+                    );
+
+                    modal.hide();
+
+                    mostrarAlerta(
+                        "Integrante guardado correctamente.",
+                        "exito"
+                    );
+
+                } catch (e) {
+
+                    console.error(e);
+
+                    error.textContent =
+                        e.message ||
+                        "No se pudo guardar el integrante.";
+
+                    error.classList.remove("d-none");
+
+                } finally {
+
+                    guardando = false;
+
+                    $("btnGuardar").innerHTML = `
+                        <i class="bi bi-check-lg me-2"></i>
+                        Guardar integrante
+                    `;
+
+                    mostrarIntegrantes();
+
+                }
+
+            }
+        );
+
+        // ARCHIVAR O REACTIVAR
+
+        async function modificarEstado(integrante) {
+
+            if (!puedeGuardar()) return;
+
+            const activar =
+                integrante.activo === false;
+
+            const accion =
+                activar ? "reactivar" : "archivar";
+
+            if (!confirm(
+                `¿Deseas ${accion} a ${integrante.nombre}?`
+            )) return;
+
+            guardando = true;
+
+            mostrarIntegrantes();
+
+            try {
+
+                const usuario = obtenerUsuario();
+
+                const referencia = doc(
+
+                    db,
+
+                    "integrantes",
+
+                    integrante.id
+
+                );
+
+                const historial = doc(
+                    collection(db, "historial")
+                );
+
+                await runTransaction(
+                    db,
+                    async transaccion => {
+
+                        const actual =
+                            await transaccion.get(
+                                referencia
+                            );
+
+                        if (!actual.exists()) {
+
+                            throw new Error(
+                                "El integrante ya no existe."
+                            );
+
+                        }
+
+                        const datos = actual.data();
+
+                        if (
+                            Number(datos.revision || 0) !==
+                            Number(integrante.revision || 0)
+                        ) {
+
+                            throw new Error(
+                                "Otro administrador modificó este integrante."
+                            );
+
+                        }
+
+                        transaccion.update(referencia, {
+
+                            activo: activar,
+
+                            revision:
+                                Number(datos.revision || 0) + 1,
+
+                            actualizadoEn:
+                                serverTimestamp(),
+
+                            actualizadoPor:
+                                obtenerNombre(),
+
+                            actualizadoPorUid:
+                                usuario.uid
+
+                        });
+
+                        transaccion.set(historial, {
+
+                            modulo: "Integrantes",
+
+                            accion,
+
+                            descripcion:
+                                integrante.nombre,
+
+                            integranteId:
+                                integrante.id,
+
+                            usuario:
+                                obtenerNombre(),
+
+                            usuarioUid:
+                                usuario.uid,
+
+                            fecha:
+                                serverTimestamp()
+
+                        });
+
+                    }
+                );
+
+                mostrarAlerta(
+
+                    activar
+                        ? "Integrante reactivado."
+                        : "Integrante archivado.",
+
+                    "exito"
+
+                );
+
+            } catch (error) {
+
+                console.error(error);
+
+                mostrarAlerta(
+                    error.message ||
+                    "No se pudo realizar el cambio.",
+                    "error"
+                );
+
+            } finally {
+
+                guardando = false;
+
+                mostrarIntegrantes();
+
+            }
+
+        }
+
+        // BUSCADOR Y FILTROS
+
+        $("buscar").addEventListener(
+            "input",
+            mostrarIntegrantes
+        );
+
+        $("filtro").addEventListener(
+            "change",
+            mostrarIntegrantes
+        );
+
+        $("btnNuevo").addEventListener(
+            "click",
+            () => abrirFormulario()
+        );
+
+        window.addEventListener(
+            "online",
+            mostrarIntegrantes
+        );
+
+        window.addEventListener(
+            "offline",
+            mostrarIntegrantes
+        );
+
+        // SINCRONIZACIÓN
+
+        let iniciado = false;
+
+        protegerPagina(() => {
+
+            if (iniciado) return;
+
+            iniciado = true;
+
+            iniciarApp("Integrantes");
+
+            const detener = onSnapshot(
+
+                collection(db, "integrantes"),
+
+                { includeMetadataChanges: true },
+
+                snapshot => {
+
+                    integrantes = snapshot.docs.map(d => ({
+
+                        ...d.data(),
+
+                        id: d.id
+
+                    }));
+
+                    cargados = true;
+
+                    errorDatos = false;
+
+                    sincronizado =
+                        !snapshot.metadata.fromCache &&
+                        !snapshot.metadata.hasPendingWrites;
+
+                    mostrarIntegrantes();
+
+                },
+
+                error => {
+
+                    console.error(error);
+
+                    errorDatos = true;
+
+                    sincronizado = false;
+
+                    mostrarIntegrantes();
+
+                }
+
+            );
+
+            window.addEventListener(
+                "pagehide",
+                evento => {
+
+                    if (!evento.persisted) {
+
+                        detener();
+
+                    }
+
+                }
+            );
+
+        });
+
+    </script>
+
+</body>
+
+</html>

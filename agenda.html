@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#06152D">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Coro Angelus | Agenda</title>
+    <link rel="icon" href="logo.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .app-contenido {
+            max-width: 480px;
+            padding: 18px 15px;
+        }
+        .header-contenido {
+            max-width: 480px;
+        }
+        .nav-inferior {
+            max-width: 480px;
+            width: 100%;
+            left: 50%;
+            right: auto;
+            transform: translateX(-50%);
+        }
+        .calendario {
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            padding: 12px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+        }
+        .fc .fc-toolbar-title {
+            font-size: 16px;
+            text-transform: capitalize;
+        }
+        .fc .fc-button {
+            font-size: 12px;
+            padding: 8px;
+        }
+        .fc .fc-daygrid-day-number {
+            font-size: 12px;
+        }
+        .fc .fc-col-header-cell-cushion {
+            font-size: 11px;
+        }
+        .fc .fc-event {
+            cursor: pointer;
+            font-size: 10px;
+        }
+        .celebracion {
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-left: 4px solid var(--dorado);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: var(--sombra);
+        }
+        .celebracion h5 {
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+        .celebracion p {
+            color: var(--secundario);
+            font-size: 13px;
+            margin-bottom: 7px;
+            overflow-wrap: anywhere;
+        }
+        .acciones-evento {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .acciones-evento button,
+        .acciones-evento a {
+            font-size: 12px;
+            padding: 11px 6px;
+            text-align: center;
+        }
+        .modal-dialog {
+            width: 100%;
+            max-width: 480px;
+            height: 100%;
+            margin: auto;
+        }
+        .modal-content {
+            height: 100%;
+            border-radius: 0;
+        }
+        .modal-header {
+            border-radius: 0;
+        }
+        .modal-body {
+            overflow-y: auto;
+        }
+        .modal-footer {
+            padding-bottom: calc(
+                12px + env(safe-area-inset-bottom)
+            );
+        }
+        .bloque-formulario {
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--borde);
+        }
+        .bloque-formulario h5 {
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+        .seleccion-item {
+            padding: 13px;
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            margin-bottom: 9px;
+            background: var(--fondo);
+        }
+        .seleccion-item input[type="checkbox"] {
+            width: 21px;
+            height: 21px;
+        }
+        .seleccion-item label {
+            overflow-wrap: anywhere;
+        }
+        .resumen {
+            background: var(--azul);
+            color: white;
+            padding: 18px;
+            border-radius: 16px;
+        }
+        .resumen-linea {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+        .resumen-total {
+            color: var(--champagne);
+            font-size: 19px;
+            font-weight: 700;
+            border-top: 1px solid rgba(255,255,255,.2);
+            padding-top: 14px;
+        }
+        .aviso-datos {
+            background: rgba(212,175,55,.12);
+            border: 1px solid rgba(212,175,55,.35);
+            padding: 13px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body class="app" style="visibility:hidden">
+    <div id="encabezado"></div>
+    <main class="app-contenido aparecer">
+        <h1 class="titulo-pagina">Agenda</h1>
+        <p class="subtitulo-pagina">
+            Organiza las celebraciones de Coro Angelus.
+        </p>
+        <button id="btnNuevo"
+                class="btn-angelus w-100 mb-3"
+                disabled>
+            <i class="bi bi-calendar-plus me-2"></i>
+            Nueva celebración
+        </button>
+        <div id="avisoDatos" class="aviso-datos">
+            Cargando agenda...
+        </div>
+        <div class="calendario">
+            <div id="calendario"></div>
+        </div>
+        <h3 class="seccion-titulo">
+            Celebraciones
+        </h3>
+        <div class="buscador">
+            <i class="bi bi-search"></i>
+            <input type="search"
+                   id="buscar"
+                   class="form-control"
+                   placeholder="Buscar celebración...">
+        </div>
+        <select id="filtro"
+                class="form-select mb-3">
+            <option value="proximas">Próximas celebraciones</option>
+            <option value="hoy">Celebraciones de hoy</option>
+            <option value="todas">Todas las celebraciones</option>
+            <option value="pendiente">Pendientes</option>
+            <option value="confirmada">Confirmadas</option>
+            <option value="completada">Completadas</option>
+            <option value="cancelada">Canceladas</option>
+        </select>
+        <section id="listaEventos"></section>
+    </main>
+    <div id="navegacion"></div>
+    <!-- FORMULARIO DE CELEBRACIONES -->
+    <div class="modal fade"
+         id="modalEvento"
+         tabindex="-1"
+         aria-labelledby="tituloModal">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <form id="formEvento" class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloModal">
+                        Nueva celebración
+                    </h5>
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar">
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="eventoId">
+                    <section class="bloque-formulario">
+                        <h5>
+                            <i class="bi bi-person me-2"></i>
+                            Datos del cliente
+                        </h5>
+                        <label for="clienteId" class="form-label">
+                            Cliente *
+                        </label>
+                        <select id="clienteId"
+                                class="form-select mb-2"
+                                required>
+                        </select>
+                        <a href="clientes.html"
+                           class="btn-secundario d-block text-center">
+                            Registrar cliente
+                        </a>
+                    </section>
+                    <section class="bloque-formulario">
+                        <h5>
+                            <i class="bi bi-calendar-event me-2"></i>
+                            Datos de la celebración
+                        </h5>
+                        <label for="nombreEvento" class="form-label">
+                            Nombre de la celebración *
+                        </label>
+                        <input id="nombreEvento"
+                               class="form-control mb-3"
+                               maxlength="150"
+                               required>
+                        <label for="tipo" class="form-label">
+                            Tipo de celebración *
+                        </label>
+                        <select id="tipo"
+                                class="form-select mb-3"
+                                required>
+                            <option value="Misa">Misa</option>
+                            <option value="Boda">Boda</option>
+                            <option value="XV años">XV años</option>
+                            <option value="Bautizo">Bautizo</option>
+                            <option value="Primera comunión">Primera comunión</option>
+                            <option value="Confirmación">Confirmación</option>
+                            <option value="Difunto">Difunto</option>
+                            <option value="Música de sobremesa">Música de sobremesa</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                        <label for="fecha" class="form-label">
+                            Fecha *
+                        </label>
+                        <input type="date"
+                               id="fecha"
+                               class="form-control mb-3"
+                               required>
+                        <label for="hora" class="form-label">
+                            Hora de inicio *
+                        </label>
+                        <input type="time"
+                               id="hora"
+                               class="form-control mb-3"
+                               required>
+                        <label for="horaFin" class="form-label">
+                            Hora de finalización *
+                        </label>
+                        <input type="time"
+                               id="horaFin"
+                               class="form-control mb-3"
+                               required>
+                        <label for="traslado" class="form-label">
+                            Tiempo de traslado posterior
+                        </label>
+                        <div class="input-group mb-2">
+                            <input type="number"
+                                   id="traslado"
+                                   class="form-control"
+                                   min="0"
+                                   max="720"
+                                   step="1"
+                                   value="30"
+                                   required>
+                            <span class="input-group-text">
+                                minutos
+                            </span>
+                        </div>
+                        <div class="form-text mb-3">
+                            La agenda permanecerá ocupada durante
+                            la celebración y el traslado posterior.
+                        </div>
+                        <label for="lugar" class="form-label">
+                            Iglesia o lugar del evento *
+                        </label>
+                        <input id="lugar"
+                               class="form-control mb-3"
+                               maxlength="150"
+                               required>
+                        <label for="direccion" class="form-label">
+                            Dirección del evento
+                        </label>
+                        <textarea id="direccion"
+                                  class="form-control mb-3"
+                                  maxlength="250"></textarea>
+                        <label for="municipio" class="form-label">
+                            Municipio
+                        </label>
+                        <input id="municipio"
+                               class="form-control mb-3"
+                               maxlength="100">
+                        <label for="estado" class="form-label">
+                            Estado de la celebración
+                        </label>
+                        <select id="estado" class="form-select">
+                            <option value="pendiente">Pendiente</option>
+                            <option value="confirmada">Confirmada</option>
+                            <option value="completada">Completada</option>
+                            <option value="cancelada">Cancelada</option>
+                        </select>
+                    </section>
+                    <section class="bloque-formulario">
+                        <h5>
+                            <i class="bi bi-music-note-beamed me-2"></i>
+                            Instrumentos
+                        </h5>
+                        <div id="listaInstrumentos"></div>
+                    </section>
+                    <section class="bloque-formulario">
+                        <h5>
+                            <i class="bi bi-people me-2"></i>
+                            Integrantes asignados
+                        </h5>
+                        <div id="listaIntegrantes"></div>
+                    </section>
+                    <section class="bloque-formulario">
+                        <h5>
+                            <i class="bi bi-cash-stack me-2"></i>
+                            Precio y gastos
+                        </h5>
+                        <label for="total" class="form-label">
+                            Precio total acordado *
+                        </label>
+                        <div class="input-group mb-3">
+                            <span class="input-group-text">$</span>
+                            <input type="number"
+                                   id="total"
+                                   class="form-control"
+                                   inputmode="decimal"
+                                   min="0.01"
+                                   max="1000000"
+                                   step="0.01"
+                                   required>
+                            <span class="input-group-text">MXN</span>
+                        </div>
+                        <label for="anticipo" class="form-label">
+                            Anticipo acordado *
+                        </label>
+                        <div class="input-group mb-2">
+                            <span class="input-group-text">$</span>
+                            <input type="number"
+                                   id="anticipo"
+                                   class="form-control"
+                                   inputmode="decimal"
+                                   min="0.01"
+                                   step="0.01"
+                                   required>
+                        </div>
+                        <div class="form-text mb-3">
+                            El anticipo acordado no representa
+                            un pago recibido. Los cobros se
+                            registran en Finanzas.
+                        </div>
+                        <label for="gastos" class="form-label">
+                            Otros gastos estimados
+                        </label>
+                        <div class="input-group mb-3">
+                            <span class="input-group-text">$</span>
+                            <input type="number"
+                                   id="gastos"
+                                   class="form-control"
+                                   inputmode="decimal"
+                                   min="0"
+                                   max="1000000"
+                                   step="0.01"
+                                   value="0"
+                                   required>
+                        </div>
+                        <div class="resumen">
+                            <div class="resumen-linea">
+                                <span>Precio acordado</span>
+                                <strong id="resumenTotal">$0.00</strong>
+                            </div>
+                            <div class="resumen-linea">
+                                <span>Pago a integrantes</span>
+                                <strong id="resumenIntegrantes">$0.00</strong>
+                            </div>
+                            <div class="resumen-linea">
+                                <span>Otros gastos</span>
+                                <strong id="resumenGastos">$0.00</strong>
+                            </div>
+                            <div class="resumen-linea resumen-total">
+                                <span>Ganancia estimada</span>
+                                <strong id="resumenGanancia">$0.00</strong>
+                            </div>
+                        </div>
+                    </section>
+                    <label for="observaciones" class="form-label">
+                        Observaciones
+                    </label>
+                    <textarea id="observaciones"
+                              class="form-control mb-3"
+                              maxlength="1000"></textarea>
+                    <div id="errorFormulario"
+                         class="alert alert-danger d-none"
+                         role="alert">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button"
+                            id="btnBorrador"
+                            class="btn-secundario w-100">
+                        <i class="bi bi-save me-1"></i>
+                        Guardar borrador local
+                    </button>
+                    <button type="submit"
+                            id="btnGuardar"
+                            class="btn-angelus w-100">
+                        <i class="bi bi-check-lg me-1"></i>
+                        Guardar celebración
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales-all.global.min.js"></script>
+    <script type="module">
+        import { db } from "./firebase.js";
+        import {
+            protegerPagina,
+            obtenerUsuario,
+            obtenerNombre
+        } from "./auth.js";
+        import {
+            iniciarApp,
+            normalizar,
+            moneda,
+            fechaActual,
+            formatoFecha,
+            formatoHora,
+            mostrarAlerta
+        } from "./app.js";
+        import {
+            collection,
+            doc,
+            onSnapshot,
+            getDocFromServer,
+            getDocsFromServer,
+            runTransaction,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+        const $ = id => document.getElementById(id);
+        let celebraciones = [];
+        let clientes = [];
+        let instrumentos = [];
+        let integrantes = [];
+        let calendario;
+        let iniciado = false;
+        let guardando = false;
+        let revisionEdicion = 0;
+        let eventoOriginal = null;
+        let trasladoPredeterminado = 30;
+        let duracionPredeterminada = 60;
+        let configuracionCargada = false;
+        let configuracionSincronizada = false;
+        function sugerirHoraFin() {
+            if ($("eventoId").value || !$("hora").value) return;
+            const [h, m] = $("hora").value.split(":").map(Number);
+            const fin = h * 60 + m + duracionPredeterminada;
+            $("horaFin").value = fin < 1440
+                ? String(Math.floor(fin / 60)).padStart(2, "0") + ":" + String(fin % 60).padStart(2, "0")
+                : "";
+        }
+        $("hora").addEventListener("change", sugerirHoraFin);
+        const estadosDatos = {};
+        const colecciones = [
+            "celebraciones",
+            "clientes",
+            "instrumentos",
+            "integrantes"
+        ];
+        const modal = new bootstrap.Modal(
+            $("modalEvento")
+        );
+        // FUNCIONES GENERALES
+        function elemento(etiqueta, clase, texto) {
+            const nodo = document.createElement(etiqueta);
+            if (clase) nodo.className = clase;
+            if (texto !== undefined) {
+                nodo.textContent = texto;
+            }
+            return nodo;
+        }
+        function centavos(valor) {
+            return Math.round(
+                (Number(valor) || 0) * 100
+            );
+        }
+        function importe(valor) {
+            return centavos(valor) / 100;
+        }
+        function claveBorrador() {
+            return "angelus-borrador-" +
+                obtenerUsuario().uid;
+        }
+        function datosCargados() {
+            return configuracionCargada && colecciones.every(
+                nombre => estadosDatos[nombre]?.cargado
+            );
+        }
+        function puedeGuardar() {
+            return navigator.onLine &&
+                configuracionSincronizada &&
+                !guardando &&
+                colecciones.every(nombre =>
+                    estadosDatos[nombre]?.cargado &&
+                    estadosDatos[nombre]?.sincronizado &&
+                    !estadosDatos[nombre]?.error
+                );
+        }
+        function actualizarConexion() {
+            $("btnNuevo").disabled =
+                !datosCargados() || guardando;
+            $("btnGuardar").disabled =
+                !puedeGuardar();
+            $("btnBorrador").disabled =
+                guardando;
+            const aviso = $("avisoDatos");
+            aviso.hidden = false;
+            if (colecciones.some(
+                nombre => estadosDatos[nombre]?.error
+            )) {
+                aviso.textContent =
+                    "No se pudieron consultar todos los datos.";
+            } else if (!datosCargados()) {
+                aviso.textContent =
+                    "Cargando agenda...";
+            } else if (!puedeGuardar() && !guardando) {
+                aviso.textContent =
+                    "Sin sincronización completa. Puedes consultar la agenda y guardar borradores locales.";
+            } else {
+                aviso.hidden = true;
+            }
+        }
+        // INTERVALOS DE OCUPACIÓN
+        function obtenerIntervalo(evento) {
+            if (
+                !/^\d{4}-\d{2}-\d{2}$/.test(evento.fecha || "") ||
+                !/^\d{2}:\d{2}$/.test(evento.hora || "") ||
+                !/^\d{2}:\d{2}$/.test(evento.horaFin || "")
+            ) {
+                throw new Error(
+                    "Existe una celebración con horario incompleto."
+                );
+            }
+            const inicio = Date.parse(
+                evento.fecha + "T" + evento.hora + ":00Z"
+            );
+            const fin = Date.parse(
+                evento.fecha + "T" + evento.horaFin + ":00Z"
+            );
+            if (
+                !Number.isFinite(inicio) ||
+                !Number.isFinite(fin) ||
+                fin <= inicio
+            ) {
+                throw new Error(
+                    "La hora de finalización debe ser posterior a la de inicio."
+                );
+            }
+            const traslado = Number(
+                evento.trasladoMinutos ??
+                30
+            );
+            if (
+                !Number.isInteger(traslado) ||
+                traslado < 0 ||
+                traslado > 720
+            ) {
+                throw new Error(
+                    "El tiempo de traslado no es válido."
+                );
+            }
+            return {
+                inicio,
+                fin,
+                ocupadoHasta:
+                    fin + traslado * 60000
+            };
+        }
+        function detectarConflicto(nuevo, eventos, id) {
+            if (nuevo.estado === "cancelada") {
+                return null;
+            }
+            const intervalo = obtenerIntervalo(nuevo);
+            for (const evento of eventos) {
+                if (
+                    evento.id === id ||
+                    evento.estado === "cancelada"
+                ) continue;
+                const existente =
+                    obtenerIntervalo(evento);
+                if (
+                    intervalo.inicio <
+                        existente.ocupadoHasta &&
+                    existente.inicio <
+                        intervalo.ocupadoHasta
+                ) {
+                    return evento;
+                }
+            }
+            return null;
+        }
+        // CALENDARIO
+        function iniciarCalendario() {
+            if (!window.FullCalendar) {
+                $("calendario").textContent =
+                    "Calendario no disponible. Consulta la lista de celebraciones.";
+                return;
+            }
+            calendario = new FullCalendar.Calendar(
+                $("calendario"),
+                {
+                    locale: "es",
+                    initialView: "dayGridMonth",
+                    firstDay: 1,
+                    height: "auto",
+                    headerToolbar: {
+                        left: "prev",
+                        center: "title",
+                        right: "next"
+                    },
+                    dayMaxEvents: 2,
+                    eventDisplay: "block",
+                    dateClick: info => {
+                        if (datosCargados() && !guardando) {
+                            abrirFormulario(null, info.dateStr);
+                        }
+                    },
+                    eventClick: info => {
+                        const evento = celebraciones.find(
+                            e => e.id === info.event.id
+                        );
+                        if (evento && datosCargados() && !guardando) {
+                            abrirFormulario(evento);
+                        }
+                    }
+                }
+            );
+            calendario.render();
+        }
+        function actualizarCalendario() {
+            if (!calendario) return;
+            calendario.removeAllEvents();
+            celebraciones.forEach(evento => {
+                if (
+                    evento.estado === "cancelada" ||
+                    !evento.fecha ||
+                    !evento.hora
+                ) return;
+                const colores = {
+                    pendiente: "#C49A27",
+                    confirmada: "#198754",
+                    completada: "#526B89"
+                };
+                calendario.addEvent({
+                    id: evento.id,
+                    title:
+                        evento.nombreEvento ||
+                        evento.tipo ||
+                        "Celebración",
+                    start:
+                        evento.fecha + "T" + evento.hora,
+                    color:
+                        colores[evento.estado] || "#102C50"
+                });
+            });
+        }
+        // LISTADO DE CELEBRACIONES
+        function mostrarEventos() {
+            actualizarConexion();
+            const lista = $("listaEventos");
+            lista.replaceChildren();
+            if (!estadosDatos.celebraciones?.cargado) {
+                lista.textContent =
+                    "Agenda todavía no disponible.";
+                return;
+            }
+            const hoy = fechaActual();
+            const filtro = $("filtro").value;
+            const busqueda = normalizar(
+                $("buscar").value
+            );
+            const resultados = celebraciones.filter(e => {
+                const texto = normalizar([
+                    e.nombreEvento,
+                    e.clienteNombre,
+                    e.lugar,
+                    e.tipo,
+                    e.municipio
+                ].join(" "));
+                if (!texto.includes(busqueda)) {
+                    return false;
+                }
+                if (filtro === "todas") return true;
+                if (filtro === "proximas") {
+                    return e.fecha >= hoy &&
+                        e.estado !== "cancelada" &&
+                        e.estado !== "completada";
+                }
+                if (filtro === "hoy") {
+                    return e.fecha === hoy &&
+                        e.estado !== "cancelada";
+                }
+                return e.estado === filtro;
+            }).sort((a, b) =>
+                `${a.fecha}T${a.hora}`.localeCompare(
+                    `${b.fecha}T${b.hora}`
+                )
+            );
+            if (!resultados.length) {
+                lista.appendChild(
+                    elemento(
+                        "div",
+                        "tarjeta vacio",
+                        "No hay celebraciones para mostrar."
+                    )
+                );
+                return;
+            }
+            resultados.forEach(evento => {
+                lista.appendChild(
+                    crearTarjeta(evento)
+                );
+            });
+        }
+        function crearTarjeta(evento) {
+            const tarjeta = elemento(
+                "article",
+                "celebracion"
+            );
+            tarjeta.append(
+                elemento(
+                    "h5",
+                    "",
+                    evento.nombreEvento ||
+                    evento.tipo ||
+                    "Celebración"
+                ),
+                elemento(
+                    "span",
+                    "estado estado-" +
+                        (evento.estado || "pendiente"),
+                    evento.estado || "pendiente"
+                ),
+                elemento(
+                    "p",
+                    "mt-3",
+                    formatoFecha(evento.fecha) +
+                    " · " +
+                    formatoHora(evento.hora) +
+                    " - " +
+                    formatoHora(evento.horaFin)
+                ),
+                elemento(
+                    "p",
+                    "",
+                    "Cliente: " +
+                    (evento.clienteNombre || "Sin nombre")
+                ),
+                elemento(
+                    "p",
+                    "",
+                    "Lugar: " + (evento.lugar || "")
+                ),
+                elemento(
+                    "p",
+                    "",
+                    "Traslado: " +
+                    (evento.trasladoMinutos ??
+                        30) +
+                    " minutos"
+                ),
+                elemento(
+                    "strong",
+                    "",
+                    moneda(evento.total)
+                )
+            );
+            const acciones = elemento(
+                "div",
+                "acciones-evento"
+            );
+            const editar = elemento(
+                "button",
+                "btn-secundario",
+                "Ver / editar"
+            );
+            editar.disabled =
+                !datosCargados() || guardando;
+            editar.onclick = () =>
+                abrirFormulario(evento);
+            acciones.appendChild(editar);
+            if (evento.estado !== "cancelada") {
+                const contrato = elemento(
+                    "a",
+                    "btn-angelus",
+                    "Contrato"
+                );
+                contrato.href =
+                    "contratos.html?celebracionId=" +
+                    encodeURIComponent(evento.id);
+                const finanzas = elemento(
+                    "a",
+                    "btn-secundario",
+                    "Pagos y finanzas"
+                );
+                finanzas.href =
+                    "finanzas.html?celebracionId=" +
+                    encodeURIComponent(evento.id);
+                acciones.append(contrato, finanzas);
+                if (evento.estado !== "completada") {
+                    const cancelar = elemento(
+                        "button",
+                        "btn-peligro",
+                        "Cancelar"
+                    );
+                    cancelar.disabled = !puedeGuardar();
+                    cancelar.onclick = () =>
+                        cancelarEvento(evento);
+                    acciones.appendChild(cancelar);
+                }
+            }
+            tarjeta.appendChild(acciones);
+            return tarjeta;
+        }
+        // CLIENTES DISPONIBLES
+        function cargarClientes(seleccionado = "") {
+            const select = $("clienteId");
+            select.replaceChildren();
+            select.appendChild(
+                new Option("Selecciona un cliente", "")
+            );
+            clientes.filter(c =>
+                c.activo !== false ||
+                c.id === seleccionado
+            ).sort((a, b) =>
+                String(a.nombre).localeCompare(
+                    String(b.nombre),
+                    "es"
+                )
+            ).forEach(cliente => {
+                select.appendChild(
+                    new Option(
+                        cliente.nombre,
+                        cliente.id
+                    )
+                );
+            });
+            select.value = seleccionado;
+        }
+        // INSTRUMENTOS
+        function cargarInstrumentos(seleccionados = []) {
+            const lista = $("listaInstrumentos");
+            lista.replaceChildren();
+            const disponibles = instrumentos.filter(i =>
+                i.activo !== false ||
+                seleccionados.some(s => s.id === i.id)
+            );
+            disponibles.forEach(instrumento => {
+                const item = elemento(
+                    "div",
+                    "seleccion-item d-flex align-items-center gap-3"
+                );
+                const check = document.createElement("input");
+                check.type = "checkbox";
+                check.className = "form-check-input instrumento-check";
+                check.value = instrumento.id;
+                check.id = "instrumento-" + instrumento.id;
+                check.checked = seleccionados.some(
+                    s => s.id === instrumento.id
+                );
+                const label = elemento(
+                    "label",
+                    "form-check-label",
+                    instrumento.nombre
+                );
+                label.htmlFor = check.id;
+                item.append(check, label);
+                lista.appendChild(item);
+            });
+            if (!disponibles.length) {
+                lista.textContent =
+                    "No hay instrumentos disponibles.";
+            }
+        }
+        // INTEGRANTES
+        function duracionHoras() {
+            const inicio = $("hora").value;
+            const fin = $("horaFin").value;
+            if (!inicio || !fin) return 0;
+            const minutos = hora => {
+                const [h, m] = hora.split(":").map(Number);
+                return h * 60 + m;
+            };
+            return Math.max(
+                0,
+                (minutos(fin) - minutos(inicio)) / 60
+            );
+        }
+        function pagoHabitual(integrante) {
+            if (integrante.tipoPago === "hora") {
+                return importe(
+                    Number(integrante.montoPago || 0) *
+                    duracionHoras()
+                );
+            }
+            if (
+                integrante.tipoPago === "voluntario" ||
+                integrante.tipoPago === "personalizado"
+            ) {
+                return 0;
+            }
+            return importe(integrante.montoPago);
+        }
+        function cargarIntegrantes(seleccionados = []) {
+            const lista = $("listaIntegrantes");
+            lista.replaceChildren();
+            const disponibles = integrantes.filter(i =>
+                i.activo !== false ||
+                seleccionados.some(s => s.id === i.id)
+            );
+            disponibles.forEach(integrante => {
+                const seleccionado = seleccionados.find(
+                    s => s.id === integrante.id
+                );
+                const item = elemento(
+                    "div",
+                    "seleccion-item"
+                );
+                const cabecera = elemento(
+                    "div",
+                    "d-flex align-items-center gap-3"
+                );
+                const check = document.createElement("input");
+                check.type = "checkbox";
+                check.className =
+                    "form-check-input integrante-check";
+                check.id = "integrante-" + integrante.id;
+                check.value = integrante.id;
+                check.checked = Boolean(seleccionado);
+                const label = elemento(
+                    "label",
+                    "form-check-label",
+                    integrante.nombre
+                );
+                label.htmlFor = check.id;
+                cabecera.append(check, label);
+                const campo = elemento(
+                    "div",
+                    "mt-3"
+                );
+                campo.hidden = !check.checked;
+                const titulo = elemento(
+                    "label",
+                    "form-label",
+                    "Remuneración para esta celebración"
+                );
+                const monto = document.createElement("input");
+                monto.type = "number";
+                monto.className =
+                    "form-control integrante-monto";
+                monto.id = "monto-" + integrante.id;
+                titulo.htmlFor = monto.id;
+                monto.min = "0";
+                monto.max = "1000000";
+                monto.step = "0.01";
+                monto.inputMode = "decimal";
+                monto.value =
+                    seleccionado?.monto ??
+                    pagoHabitual(integrante);
+                monto.disabled = !check.checked;
+                monto.required = check.checked;
+                check.onchange = () => {
+                    campo.hidden = !check.checked;
+                    monto.disabled = !check.checked;
+                    monto.required = check.checked;
+                    if (check.checked) {
+                        monto.value =
+                            seleccionado?.monto ??
+                            pagoHabitual(integrante);
+                    }
+                    actualizarResumen();
+                };
+                monto.oninput = actualizarResumen;
+                campo.append(titulo, monto);
+                item.append(cabecera, campo);
+                lista.appendChild(item);
+            });
+            if (!disponibles.length) {
+                lista.textContent =
+                    "No hay integrantes disponibles.";
+            }
+        }
+        function instrumentosSeleccionados() {
+            return Array.from(
+                document.querySelectorAll(
+                    ".instrumento-check:checked"
+                )
+            ).map(check => {
+                const instrumento = instrumentos.find(
+                    i => i.id === check.value
+                );
+                return {
+                    id: check.value,
+                    nombre: instrumento?.nombre || document.getElementById(check.id)?.nextElementSibling?.textContent || "Instrumento"
+                };
+            });
+        }
+        function integrantesSeleccionados() {
+            return Array.from(
+                document.querySelectorAll(
+                    ".integrante-check:checked"
+                )
+            ).map(check => {
+                const integrante = integrantes.find(
+                    i => i.id === check.value
+                );
+                return {
+                    id: check.value,
+                    nombre: integrante?.nombre || check.nextElementSibling?.textContent || "Integrante",
+                    monto: importe(
+                        $("monto-" + check.value).value
+                    ),
+                    modalidad: "celebracion"
+                };
+            });
+        }
+        // RESUMEN ECONÓMICO
+        function actualizarResumen() {
+            const total = centavos($("total").value);
+            const gastos = centavos($("gastos").value);
+            const pagoIntegrantes =
+                integrantesSeleccionados().reduce(
+                    (suma, integrante) =>
+                        suma + centavos(integrante.monto),
+                    0
+                );
+            $("resumenTotal").textContent =
+                moneda(total / 100);
+            $("resumenGastos").textContent =
+                moneda(gastos / 100);
+            $("resumenIntegrantes").textContent =
+                moneda(pagoIntegrantes / 100);
+            $("resumenGanancia").textContent =
+                moneda(
+                    (total - gastos - pagoIntegrantes) / 100
+                );
+        }
+        $("total").addEventListener(
+            "input",
+            actualizarResumen
+        );
+        $("gastos").addEventListener(
+            "input",
+            actualizarResumen
+        );
+        // ABRIR FORMULARIO
+        function abrirFormulario(evento = null, fecha = "") {
+            if (!datosCargados() || guardando) return;
+            $("formEvento").reset();
+            $("errorFormulario").classList.add("d-none");
+            eventoOriginal = evento;
+            revisionEdicion = Number(
+                evento?.revision || 0
+            );
+            $("eventoId").value = evento?.id || "";
+            $("tituloModal").textContent = evento?.id
+                ? "Editar celebración"
+                : "Nueva celebración";
+            cargarClientes(evento?.clienteId || "");
+            const campos = [
+                "nombreEvento",
+                "tipo",
+                "hora",
+                "horaFin",
+                "lugar",
+                "direccion",
+                "municipio",
+                "observaciones"
+            ];
+            campos.forEach(campo => {
+                if (evento?.[campo] !== undefined) {
+                    $(campo).value = evento[campo];
+                }
+            });
+            $("fecha").value =
+                evento?.fecha || fecha || fechaActual();
+            $("traslado").value =
+                evento?.trasladoMinutos ??
+                (evento?.id ? 30 : trasladoPredeterminado);
+            $("total").value = evento?.total ?? "";
+            $("anticipo").value =
+                evento?.anticipoRequerido ?? "";
+            $("gastos").value = evento?.gastos ?? 0;
+            $("estado").value =
+                evento?.estado || "pendiente";
+            cargarInstrumentos(
+                evento?.instrumentos || []
+            );
+            cargarIntegrantes(
+                evento?.integrantes || []
+            );
+            actualizarResumen();
+            actualizarConexion();
+            modal.show();
+        }
+        // OBTENER DATOS DEL FORMULARIO
+        function obtenerFormulario() {
+            const cliente = clientes.find(
+                c => c.id === $("clienteId").value
+            );
+            const asignados = integrantesSeleccionados();
+            const pagoIntegrantes = asignados.reduce(
+                (suma, i) => suma + centavos(i.monto),
+                0
+            );
+            const total = centavos($("total").value);
+            const gastos = centavos($("gastos").value);
+            return {
+                clienteId: $("clienteId").value,
+                clienteNombre: cliente?.nombre || "",
+                telefono: cliente?.telefono || "",
+                nombreEvento:
+                    $("nombreEvento").value.trim(),
+                tipo: $("tipo").value,
+                fecha: $("fecha").value,
+                hora: $("hora").value,
+                horaFin: $("horaFin").value,
+                trasladoMinutos:
+                    Number($("traslado").value),
+                lugar: $("lugar").value.trim(),
+                direccion:
+                    $("direccion").value.trim(),
+                municipio:
+                    $("municipio").value.trim(),
+                estado: $("estado").value,
+                instrumentos:
+                    instrumentosSeleccionados(),
+                integrantes: asignados,
+                total: total / 100,
+                precioBase: total / 100,
+                anticipoRequerido:
+                    importe($("anticipo").value),
+                gastos: gastos / 100,
+                pagoIntegrantes:
+                    pagoIntegrantes / 100,
+                gananciaEstimada:
+                    (total - gastos - pagoIntegrantes) / 100,
+                observaciones:
+                    $("observaciones").value.trim(),
+                versionSistema: 2
+            };
+        }
+        // VALIDACIONES
+        function validarEvento(datos) {
+            if (
+                !datos.clienteId ||
+                !datos.nombreEvento ||
+                !datos.lugar
+            ) {
+                throw new Error(
+                    "Completa los datos obligatorios."
+                );
+            }
+            obtenerIntervalo(datos);
+            if (datos.total <= 0) {
+                throw new Error(
+                    "El precio debe ser mayor a cero."
+                );
+            }
+            if (
+                datos.anticipoRequerido <= 0 ||
+                datos.anticipoRequerido > datos.total
+            ) {
+                throw new Error(
+                    "El anticipo debe ser mayor a cero y no superar el precio total."
+                );
+            }
+            if (
+                datos.gastos < 0 ||
+                datos.integrantes.some(i => i.monto < 0)
+            ) {
+                throw new Error(
+                    "Los gastos y remuneraciones no pueden ser negativos."
+                );
+            }
+        }
+        // GUARDADO SEGURO DE AGENDA
+        async function guardarEvento(datos, id, revision) {
+            if (!navigator.onLine) {
+                throw new Error(
+                    "Necesitas conexión para guardar una celebración."
+                );
+            }
+            const usuario = obtenerUsuario();
+            const referencia = id
+                ? doc(db, "celebraciones", id)
+                : doc(collection(db, "celebraciones"));
+            const control = doc(
+                db,
+                "agendaControl",
+                "general"
+            );
+            const historial = doc(
+                collection(db, "historial")
+            );
+            const controlPagos = doc(
+                db,
+                "pagosControl",
+                referencia.id
+            );
+            const controlFinanzas = doc(db, "finanzasControl", referencia.id);
+            const controlContrato = doc(
+                db,
+                "contratosControl",
+                referencia.id
+            );
+            // Reintentar si otro administrador cambia la agenda.
+            for (let intento = 0; intento < 4; intento++) {
+                const controlServidor =
+                    await getDocFromServer(control);
+                const revisionAgenda = Number(
+                    controlServidor.data()?.revision || 0
+                );
+                const snapshot =
+                    await getDocsFromServer(
+                        collection(db, "celebraciones")
+                    );
+                const eventosServidor = snapshot.docs.map(d => ({
+                    ...d.data(),
+                    id: d.id
+                }));
+                const conflicto = detectarConflicto(
+                    datos,
+                    eventosServidor,
+                    referencia.id
+                );
+                if (conflicto) {
+                    throw new Error(
+                        "Horario ocupado por: " +
+                        (conflicto.nombreEvento ||
+                            conflicto.tipo ||
+                            "otra celebración") +
+                        ". Considera también el tiempo de traslado."
+                    );
+                }
+                try {
+                    await runTransaction(
+                        db,
+                        async transaccion => {
+                            const controlActual =
+                                await transaccion.get(control);
+                            if (
+                                Number(
+                                    controlActual.data()?.revision || 0
+                                ) !== revisionAgenda
+                            ) {
+                                throw new Error("AGENDA_MODIFICADA");
+                            }
+                            const anterior = id
+                                ? await transaccion.get(referencia)
+                                : null;
+                            const cliente = await transaccion.get(
+                                doc(db, "clientes", datos.clienteId)
+                            );
+                            const pagos = await transaccion.get(
+                                controlPagos
+                            );
+                            const contrato = await transaccion.get(
+                                controlContrato
+                            );
+                            const finanzas = await transaccion.get(controlFinanzas);
+                            if (!cliente.exists()) {
+                                throw new Error(
+                                    "El cliente ya no existe."
+                                );
+                            }
+                            if (
+                                cliente.data().activo === false &&
+                                (!id ||
+                                    anterior.data()?.clienteId !==
+                                    datos.clienteId)
+                            ) {
+                                throw new Error(
+                                    "El cliente está archivado."
+                                );
+                            }
+                            if (id) {
+                                if (!anterior.exists()) {
+                                    throw new Error(
+                                        "La celebración ya no existe."
+                                    );
+                                }
+                                const anteriorDatos =
+                                    anterior.data();
+                                if (
+                                    Number(anteriorDatos.revision || 0)
+                                    !== revision
+                                ) {
+                                    throw new Error(
+                                        "Otro administrador modificó la celebración. Vuelve a abrirla."
+                                    );
+                                }
+                                if (
+                                    anteriorDatos.estado === "completada" ||
+                                    anteriorDatos.estado === "cancelada"
+                                ) {
+                                    throw new Error(
+                                        "Las celebraciones cerradas no se pueden modificar."
+                                    );
+                                }
+                                if (
+                                    anteriorDatos.versionSistema !== 2 &&
+                                    (
+                                        anteriorDatos.paqueteId ||
+                                        anteriorDatos.socios?.length ||
+                                        Number(anteriorDatos.pagoSocios || 0) > 0
+                                    )
+                                ) {
+                                    throw new Error(
+                                        "Esta celebración pertenece a la versión anterior y requiere revisión antes de migrarse."
+                                    );
+                                }
+                                // Proteger celebraciones con contratos o pagos.
+                                const tieneContrato = Boolean(
+                                    contrato.data()?.contratoActivoId
+                                );
+                                const tienePagos =
+                                    Number(
+                                        pagos.data()?.revision || 0
+                                    ) > 0;
+                                const tienePagosIntegrantes = Number(finanzas.data()?.revision || 0) > 0;
+                                if (tieneContrato || tienePagos || tienePagosIntegrantes) {
+                                    const camposProtegidos = [
+                                        "clienteId",
+                                        "nombreEvento",
+                                        "tipo",
+                                        "fecha",
+                                        "hora",
+                                        "horaFin",
+                                        "trasladoMinutos",
+                                        "lugar",
+                                        "direccion",
+                                        "municipio",
+                                        "total",
+                                        "anticipoRequerido",
+                                        "gastos",
+                                        "instrumentos",
+                                        "integrantes"
+                                    ];
+                                    const cambio = camposProtegidos.some(
+                                        campo =>
+                                            JSON.stringify(
+                                                anteriorDatos[campo] ?? null
+                                            ) !==
+                                            JSON.stringify(
+                                                datos[campo] ?? null
+                                            )
+                                    );
+                                    if (cambio) {
+                                        throw new Error(
+                                            "La celebración tiene pagos del cliente, movimientos de remuneración o contrato asociado. Sus datos principales están protegidos."
+                                        );
+                                    }
+                                }
+                            }
+                            const registro = {
+                                ...datos,
+                                clienteNombre:
+                                    cliente.data().nombre,
+                                telefono:
+                                    cliente.data().telefono || "",
+                                revision: revision + 1,
+                                actualizadoEn:
+                                    serverTimestamp(),
+                                actualizadoPor:
+                                    obtenerNombre(),
+                                actualizadoPorUid:
+                                    usuario.uid
+                            };
+                            if (id) {
+                                transaccion.update(
+                                    referencia,
+                                    registro
+                                );
+                            } else {
+                                transaccion.set(
+                                    referencia,
+                                    {
+                                        ...registro,
+                                        creadoEn:
+                                            serverTimestamp(),
+                                        creadoPor:
+                                            obtenerNombre(),
+                                        creadoPorUid:
+                                            usuario.uid
+                                    }
+                                );
+                            }
+                            transaccion.set(
+                                control,
+                                {
+                                    revision:
+                                        revisionAgenda + 1,
+                                    actualizadoEn:
+                                        serverTimestamp()
+                                },
+                                { merge: true }
+                            );
+                            transaccion.set(historial, {
+                                modulo: "Agenda",
+                                accion:
+                                    datos.estado === "cancelada"
+                                        ? "cancelar"
+                                        : id
+                                            ? "editar"
+                                            : "registrar",
+                                descripcion:
+                                    datos.nombreEvento,
+                                celebracionId:
+                                    referencia.id,
+                                usuario:
+                                    obtenerNombre(),
+                                usuarioUid:
+                                    usuario.uid,
+                                fecha:
+                                    serverTimestamp()
+                            });
+                        }
+                    );
+                    return referencia.id;
+                } catch (error) {
+                    if (
+                        error.message === "AGENDA_MODIFICADA"
+                    ) continue;
+                    throw error;
+                }
+            }
+            throw new Error(
+                "La agenda está siendo modificada. Intenta nuevamente."
+            );
+        }
+        // GUARDAR DESDE EL FORMULARIO
+        $("formEvento").addEventListener(
+            "submit",
+            async evento => {
+                evento.preventDefault();
+                if (!puedeGuardar()) return;
+                const error = $("errorFormulario");
+                error.classList.add("d-none");
+                const datos = obtenerFormulario();
+                const id = $("eventoId").value;
+                const revision = revisionEdicion;
+                try {
+                    validarEvento(datos);
+                    if (
+                        datos.estado === "cancelada" &&
+                        !confirm("¿Deseas cancelar esta celebración?")
+                    ) return;
+                    guardando = true;
+                    actualizarConexion();
+                    $("btnGuardar").textContent =
+                        "Verificando disponibilidad...";
+                    await guardarEvento(
+                        datos,
+                        id,
+                        revision
+                    );
+                    try {
+                        localStorage.removeItem(
+                            claveBorrador()
+                        );
+                    } catch (_) {}
+                    modal.hide();
+                    mostrarAlerta(
+                        "Celebración guardada correctamente.",
+                        "exito"
+                    );
+                } catch (e) {
+                    console.error(e);
+                    error.textContent =
+                        e.message ||
+                        "No se pudo guardar la celebración.";
+                    error.classList.remove("d-none");
+                    error.scrollIntoView({
+                        behavior: "smooth"
+                    });
+                } finally {
+                    guardando = false;
+                    $("btnGuardar").innerHTML = `
+                        <i class="bi bi-check-lg me-1"></i>
+                        Guardar celebración
+                    `;
+                    mostrarEventos();
+                }
+            }
+        );
+        // CANCELACIÓN
+        async function cancelarEvento(evento) {
+            if (!puedeGuardar()) return;
+            if (!confirm(
+                "¿Cancelar esta celebración? " +
+                "Se liberará el horario, pero se conservarán " +
+                "los contratos y movimientos financieros."
+            )) return;
+            guardando = true;
+            mostrarEventos();
+            try {
+                const control = doc(
+                    db,
+                    "agendaControl",
+                    "general"
+                );
+                const referencia = doc(
+                    db,
+                    "celebraciones",
+                    evento.id
+                );
+                const historial = doc(
+                    collection(db, "historial")
+                );
+                await runTransaction(
+                    db,
+                    async transaccion => {
+                        const agenda =
+                            await transaccion.get(control);
+                        const actual =
+                            await transaccion.get(referencia);
+                        if (!actual.exists()) {
+                            throw new Error(
+                                "La celebración ya no existe."
+                            );
+                        }
+                        const datos = actual.data();
+                        if (
+                            Number(datos.revision || 0) !==
+                            Number(evento.revision || 0)
+                        ) {
+                            throw new Error(
+                                "La celebración fue modificada. Intenta nuevamente."
+                            );
+                        }
+                        if (
+                            datos.estado === "completada" ||
+                            datos.estado === "cancelada"
+                        ) {
+                            throw new Error(
+                                "Esta celebración ya está cerrada."
+                            );
+                        }
+                        transaccion.update(referencia, {
+                            estado: "cancelada",
+                            revision:
+                                Number(datos.revision || 0) + 1,
+                            canceladoEn:
+                                serverTimestamp(),
+                            canceladoPor:
+                                obtenerNombre(),
+                            canceladoPorUid:
+                                obtenerUsuario().uid
+                        });
+                        transaccion.set(
+                            control,
+                            {
+                                revision:
+                                    Number(
+                                        agenda.data()?.revision || 0
+                                    ) + 1,
+                                actualizadoEn:
+                                    serverTimestamp()
+                            },
+                            { merge: true }
+                        );
+                        transaccion.set(historial, {
+                            modulo: "Agenda",
+                            accion: "cancelar",
+                            descripcion:
+                                datos.nombreEvento ||
+                                datos.tipo,
+                            celebracionId:
+                                evento.id,
+                            usuario:
+                                obtenerNombre(),
+                            usuarioUid:
+                                obtenerUsuario().uid,
+                            fecha:
+                                serverTimestamp()
+                        });
+                    }
+                );
+                mostrarAlerta(
+                    "Celebración cancelada. Horario liberado.",
+                    "exito"
+                );
+            } catch (error) {
+                mostrarAlerta(
+                    error.message,
+                    "error"
+                );
+            } finally {
+                guardando = false;
+                mostrarEventos();
+            }
+        }
+        // BORRADORES LOCALES
+        $("btnBorrador").addEventListener("click", () => {
+            if (guardando) return;
+            if ($("eventoId").value) {
+                mostrarAlerta(
+                    "Los borradores locales están disponibles para nuevas celebraciones.",
+                    "advertencia"
+                );
+                return;
+            }
+            try {
+                localStorage.setItem(
+                    claveBorrador(),
+                    JSON.stringify({
+                        ...obtenerFormulario(),
+                        guardadoEn: Date.now()
+                    })
+                );
+                mostrarAlerta(
+                    "Borrador guardado en este dispositivo. El horario aún no está reservado.",
+                    "exito"
+                );
+                modal.hide();
+            } catch (error) {
+                mostrarAlerta(
+                    "No se pudo guardar el borrador local.",
+                    "error"
+                );
+            }
+        });
+        function nuevaCelebracion(clienteId = "") {
+            let borrador = null;
+            try {
+                borrador = JSON.parse(
+                    localStorage.getItem(
+                        claveBorrador()
+                    ) || "null"
+                );
+            } catch (_) {}
+            if (
+                borrador &&
+                confirm(
+                    "Tienes un borrador local. ¿Deseas recuperarlo?"
+                )
+            ) {
+                abrirFormulario(borrador);
+            } else {
+                abrirFormulario();
+                if (clienteId) {
+                    $("clienteId").value = clienteId;
+                }
+            }
+        }
+        // BÚSQUEDA Y FILTROS
+        $("buscar").addEventListener(
+            "input",
+            mostrarEventos
+        );
+        $("filtro").addEventListener(
+            "change",
+            mostrarEventos
+        );
+        $("btnNuevo").addEventListener(
+            "click",
+            () => nuevaCelebracion()
+        );
+        window.addEventListener(
+            "online",
+            mostrarEventos
+        );
+        window.addEventListener(
+            "offline",
+            mostrarEventos
+        );
+        // SINCRONIZACIÓN
+        protegerPagina(() => {
+            if (iniciado) return;
+            iniciado = true;
+            iniciarApp("Agenda");
+            iniciarCalendario();
+            const detener = [];
+            let parametrosProcesados = false;
+            function procesarParametros() {
+                if (
+                    parametrosProcesados ||
+                    !datosCargados() ||
+                    (navigator.onLine && (!configuracionSincronizada || !colecciones.every(n => estadosDatos[n]?.sincronizado)))
+                ) return;
+                parametrosProcesados = true;
+                const parametros =
+                    new URLSearchParams(location.search);
+                const id = parametros.get("celebracionId");
+                if (id) {
+                    const evento = celebraciones.find(
+                        e => e.id === id
+                    );
+                    if (evento) {
+                        abrirFormulario(evento);
+                    }
+                } else if (parametros.get("nuevo") === "1") {
+                    nuevaCelebracion(
+                        parametros.get("clienteId") || ""
+                    );
+                }
+            }
+            colecciones.forEach(nombre => {
+                detener.push(
+                    onSnapshot(
+                        collection(db, nombre),
+                        { includeMetadataChanges: true },
+                        snapshot => {
+                            const datos =
+                                snapshot.docs.map(d => ({
+                                    ...d.data(),
+                                    id: d.id
+                                }));
+                            if (nombre === "celebraciones") {
+                                celebraciones = datos;
+                                actualizarCalendario();
+                            }
+                            if (nombre === "clientes") {
+                                clientes = datos;
+                            }
+                            if (nombre === "instrumentos") {
+                                instrumentos = datos;
+                            }
+                            if (nombre === "integrantes") {
+                                integrantes = datos;
+                            }
+                            estadosDatos[nombre] = {
+                                cargado: true,
+                                sincronizado:
+                                    !snapshot.metadata.fromCache &&
+                                    !snapshot.metadata.hasPendingWrites,
+                                error: false
+                            };
+                            mostrarEventos();
+                            procesarParametros();
+                        },
+                        error => {
+                            console.error(error);
+                            estadosDatos[nombre] = {
+                                cargado:
+                                    estadosDatos[nombre]?.cargado ||
+                                    false,
+                                sincronizado: false,
+                                error: true
+                            };
+                            mostrarEventos();
+                        }
+                    )
+                );
+            });
+            detener.push(
+                onSnapshot(
+                    doc(db, "configuracion", "general"),
+                    { includeMetadataChanges: true },
+                    snapshot => {
+                        const datos = snapshot.data() || {};
+                        const minutos = Number(datos.tiempoTraslado ?? datos.trasladoPredeterminado ?? 30);
+                        const duracion = Number(datos.duracionPredeterminada ?? 60);
+                        trasladoPredeterminado = Number.isInteger(minutos) && minutos >= 0 && minutos <= 720 ? minutos : 30;
+                        duracionPredeterminada = Number.isInteger(duracion) && duracion >= 1 && duracion <= 720 ? duracion : 60;
+                        configuracionCargada = true;
+                        configuracionSincronizada = !snapshot.metadata.fromCache && !snapshot.metadata.hasPendingWrites;
+                        mostrarEventos();
+                        procesarParametros();
+                    },
+                    error => {
+                        console.error(error);
+                        configuracionCargada = true;
+                        configuracionSincronizada = false;
+                        mostrarEventos();
+                        procesarParametros();
+                    }
+                )
+            );
+            window.addEventListener(
+                "pagehide",
+                evento => {
+                    if (evento.persisted) return;
+                    detener.forEach(funcion => funcion());
+                }
+            );
+        });
+    </script>
+</body>
+</html>

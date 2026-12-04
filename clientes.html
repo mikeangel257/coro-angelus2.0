@@ -1,0 +1,1553 @@
+
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="theme-color" content="#06152D">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <title>Coro Angelus | Clientes</title>
+
+    <link rel="icon" href="logo.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+
+        .app-contenido {
+            max-width: 480px;
+            padding: 18px 15px;
+        }
+
+        .header-contenido {
+            max-width: 480px;
+        }
+
+        .nav-inferior {
+            max-width: 480px;
+            width: 100%;
+            left: 50%;
+            right: auto;
+            transform: translateX(-50%);
+        }
+
+        .estadisticas {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .cliente {
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-radius: 18px;
+            padding: 17px;
+            margin-bottom: 13px;
+            box-shadow: var(--sombra);
+        }
+
+        .cliente-cabecera {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .cliente-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cliente-info h5 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .cliente-info p {
+            color: var(--secundario);
+            font-size: 12px;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .cliente-dato {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 13px;
+            color: var(--secundario);
+            margin-bottom: 9px;
+            overflow-wrap: anywhere;
+        }
+
+        .cliente-dato i {
+            color: var(--dorado);
+        }
+
+        .cliente-acciones {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .accion {
+            border: 1px solid var(--borde);
+            background: var(--fondo);
+            color: var(--texto);
+            border-radius: 12px;
+            min-height: 46px;
+            padding: 9px 3px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .accion i {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .accion-whatsapp {
+            color: var(--verde);
+        }
+
+        .modal-dialog {
+            width: 100%;
+            max-width: 480px;
+            height: 100%;
+            margin: auto;
+        }
+
+        .modal-content {
+            height: 100%;
+            border-radius: 0;
+        }
+
+        .modal-header {
+            border-radius: 0;
+        }
+
+        .modal-body {
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding-bottom: calc(
+                15px + env(safe-area-inset-bottom)
+            );
+        }
+
+        .modal-footer button {
+            width: 100%;
+        }
+
+        .aviso-datos {
+            background: rgba(212,175,55,.12);
+            border: 1px solid rgba(212,175,55,.35);
+            border-radius: 12px;
+            padding: 13px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+    </style>
+
+</head>
+
+<body class="app" style="visibility:hidden">
+
+    <div id="encabezado"></div>
+
+    <main class="app-contenido aparecer">
+
+        <h1 class="titulo-pagina">Clientes</h1>
+
+        <p class="subtitulo-pagina">
+            Administra tus contactos y celebraciones.
+        </p>
+
+        <button id="btnNuevo"
+                class="btn-angelus w-100 mb-3"
+                disabled>
+
+            <i class="bi bi-person-plus me-2"></i>
+            Registrar cliente
+
+        </button>
+
+        <div class="aviso-datos" id="avisoDatos">
+            Cargando información...
+        </div>
+
+        <section class="estadisticas">
+
+            <div class="estadistica">
+
+                <i class="bi bi-people"></i>
+
+                <h3 id="totalClientes">—</h3>
+
+                <p>Clientes registrados</p>
+
+            </div>
+
+            <div class="estadistica">
+
+                <i class="bi bi-person-check"></i>
+
+                <h3 id="totalActivos">—</h3>
+
+                <p>Clientes activos</p>
+
+            </div>
+
+        </section>
+
+        <div class="buscador">
+
+            <i class="bi bi-search"></i>
+
+            <input type="search"
+                   id="buscar"
+                   class="form-control"
+                   placeholder="Buscar cliente...">
+
+        </div>
+
+        <select id="filtro"
+                class="form-select mb-3">
+
+            <option value="activos">Clientes activos</option>
+            <option value="todos">Todos los clientes</option>
+            <option value="inactivos">Clientes archivados</option>
+
+        </select>
+
+        <section id="listaClientes">
+
+            <div class="cargando">
+
+                <div class="spinner-angelus"></div>
+
+                <small class="mt-3">Cargando clientes...</small>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="navegacion"></div>
+
+    <!-- REGISTRO Y EDICIÓN -->
+
+    <div class="modal fade"
+         id="modalCliente"
+         tabindex="-1"
+         aria-labelledby="tituloModal">
+
+        <div class="modal-dialog modal-dialog-scrollable">
+
+            <form class="modal-content" id="formCliente">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="tituloModal">
+                        Registrar cliente
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="clienteId">
+
+                    <div class="mb-3">
+
+                        <label for="nombre" class="form-label">
+                            Nombre completo *
+                        </label>
+
+                        <input type="text"
+                               id="nombre"
+                               class="form-control"
+                               maxlength="150"
+                               autocomplete="name"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="telefono" class="form-label">
+                            Teléfono *
+                        </label>
+
+                        <input type="tel"
+                               id="telefono"
+                               class="form-control"
+                               autocomplete="tel"
+                               placeholder="10 dígitos"
+                               maxlength="25"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="correo" class="form-label">
+                            Correo electrónico
+                        </label>
+
+                        <input type="email"
+                               id="correo"
+                               class="form-control"
+                               maxlength="150"
+                               autocomplete="email">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="domicilio" class="form-label">
+                            Dirección del contratante *
+                        </label>
+
+                        <textarea id="domicilio"
+                                  class="form-control"
+                                  maxlength="250"
+                                  required></textarea>
+
+                        <div class="form-text">
+                            Se utilizará en el contrato.
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="municipio" class="form-label">
+                            Municipio
+                        </label>
+
+                        <input type="text"
+                               id="municipio"
+                               class="form-control"
+                               maxlength="100">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="estado" class="form-label">
+                            Estado
+                        </label>
+
+                        <input type="text"
+                               id="estado"
+                               class="form-control"
+                               maxlength="100"
+                               value="Tlaxcala">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="observaciones" class="form-label">
+                            Observaciones privadas
+                        </label>
+
+                        <textarea id="observaciones"
+                                  class="form-control"
+                                  maxlength="1000"></textarea>
+
+                    </div>
+
+                    <div id="errorFormulario"
+                         class="alert alert-danger d-none"
+                         role="alert">
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="submit"
+                            class="btn-angelus"
+                            id="btnGuardar">
+
+                        <i class="bi bi-check-lg me-2"></i>
+                        Guardar cliente
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- EXPEDIENTE -->
+
+    <div class="modal fade"
+         id="modalExpediente"
+         tabindex="-1"
+         aria-labelledby="tituloExpediente">
+
+        <div class="modal-dialog modal-dialog-scrollable">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="tituloExpediente">
+                        Expediente del cliente
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="datosExpediente"></div>
+
+                    <h5 class="seccion-titulo">
+                        Celebraciones
+                    </h5>
+
+                    <div id="eventosExpediente"></div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <a id="btnNuevaCelebracion"
+                       class="btn-angelus w-100 text-center">
+
+                        <i class="bi bi-calendar-plus me-2"></i>
+                        Nueva celebración
+
+                    </a>
+
+                    <button id="btnArchivar"
+                            class="btn-secundario mt-2">
+
+                        Archivar cliente
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module">
+
+        import { db } from "./firebase.js";
+
+        import {
+            protegerPagina,
+            obtenerUsuario,
+            obtenerNombre
+        } from "./auth.js";
+
+        import {
+            iniciarApp,
+            normalizar,
+            moneda,
+            formatoFecha,
+            formatoHora,
+            mostrarAlerta
+        } from "./app.js";
+
+        import {
+            collection,
+            doc,
+            onSnapshot,
+            runTransaction,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+        const $ = id => document.getElementById(id);
+
+        let clientes = [];
+        let celebraciones = [];
+
+        let clientesCargados = false;
+        let eventosCargados = false;
+
+        let sincronizado = false;
+        let eventosSincronizados = false;
+
+        let errorDatos = false;
+        let errorEventos = false;
+
+        let guardando = false;
+        let revisionEdicion = 0;
+        let clienteExpediente = null;
+
+        const modalCliente = new bootstrap.Modal(
+            $("modalCliente")
+        );
+
+        const modalExpediente = new bootstrap.Modal(
+            $("modalExpediente")
+        );
+
+        // FUNCIONES GENERALES
+
+        function crearElemento(etiqueta, clase, texto) {
+
+            const elemento = document.createElement(etiqueta);
+
+            if (clase) elemento.className = clase;
+
+            if (texto !== undefined) {
+                elemento.textContent = texto;
+            }
+
+            return elemento;
+
+        }
+
+        function iniciales(nombre) {
+
+            return String(nombre || "Cliente")
+                .trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map(p => p.charAt(0).toUpperCase())
+                .join("");
+
+        }
+
+        function telefonoNormalizado(telefono) {
+
+            const texto = String(telefono || "").trim();
+
+            const digitos = texto.replace(/\D/g, "");
+
+            if (digitos.length === 10) {
+                return "52" + digitos;
+            }
+
+            if (
+                digitos.length === 12 &&
+                digitos.startsWith("52")
+            ) {
+                return digitos;
+            }
+
+            if (
+                texto.startsWith("+") &&
+                digitos.length >= 8 &&
+                digitos.length <= 15
+            ) {
+                return digitos;
+            }
+
+            return "";
+
+        }
+
+        function puedeGuardar() {
+
+            return navigator.onLine &&
+                sincronizado &&
+                !errorDatos &&
+                !guardando;
+
+        }
+
+        function actualizarConexion() {
+
+            $("btnNuevo").disabled = !puedeGuardar();
+
+            $("btnGuardar").disabled = !puedeGuardar();
+
+            $("btnArchivar").disabled = !puedeGuardar();
+
+            const aviso = $("avisoDatos");
+
+            aviso.hidden = false;
+
+            if (errorDatos) {
+
+                aviso.textContent =
+                    "No se pudieron consultar los clientes.";
+
+            } else if (!clientesCargados) {
+
+                aviso.textContent =
+                    "Cargando información...";
+
+            } else if (!navigator.onLine || !sincronizado) {
+
+                aviso.textContent =
+                    "Consulta sin conexión. Los cambios requieren internet.";
+
+            } else {
+
+                aviso.hidden = true;
+
+            }
+
+        }
+
+        // MOSTRAR CLIENTES
+
+        function mostrarClientes() {
+
+            actualizarConexion();
+
+            if (!clientesCargados) {
+
+                if (errorDatos) {
+                    $("listaClientes").textContent =
+                        "No se pudieron cargar los clientes.";
+                }
+
+                return;
+
+            }
+
+            $("totalClientes").textContent = clientes.length;
+
+            $("totalActivos").textContent =
+                clientes.filter(c => c.activo !== false).length;
+
+            const busqueda = normalizar($("buscar").value);
+
+            const filtro = $("filtro").value;
+
+            const resultados = clientes.filter(cliente => {
+
+                const texto = normalizar([
+                    cliente.nombre,
+                    cliente.telefono,
+                    cliente.correo,
+                    cliente.domicilio,
+                    cliente.municipio
+                ].join(" "));
+
+                if (!texto.includes(busqueda)) return false;
+
+                if (
+                    filtro === "activos" &&
+                    cliente.activo === false
+                ) return false;
+
+                if (
+                    filtro === "inactivos" &&
+                    cliente.activo !== false
+                ) return false;
+
+                return true;
+
+            }).sort((a, b) =>
+
+                String(a.nombre || "").localeCompare(
+                    String(b.nombre || ""),
+                    "es"
+                )
+
+            );
+
+            const lista = $("listaClientes");
+
+            lista.replaceChildren();
+
+            if (!resultados.length) {
+
+                lista.appendChild(
+                    crearElemento(
+                        "div",
+                        "tarjeta vacio",
+                        "No se encontraron clientes."
+                    )
+                );
+
+                return;
+
+            }
+
+            resultados.forEach(cliente => {
+
+                lista.appendChild(
+                    crearTarjeta(cliente)
+                );
+
+            });
+
+        }
+
+        // TARJETA DE CLIENTE
+
+        function crearTarjeta(cliente) {
+
+            const tarjeta = crearElemento("article", "cliente");
+
+            const cabecera = crearElemento(
+                "div",
+                "cliente-cabecera"
+            );
+
+            const avatar = crearElemento(
+                "div",
+                "avatar",
+                iniciales(cliente.nombre)
+            );
+
+            const info = crearElemento("div", "cliente-info");
+
+            info.appendChild(
+                crearElemento("h5", "", cliente.nombre)
+            );
+
+            info.appendChild(
+                crearElemento(
+                    "p",
+                    "",
+                    cliente.activo === false
+                        ? "Cliente archivado"
+                        : "Cliente activo"
+                )
+            );
+
+            cabecera.append(avatar, info);
+
+            tarjeta.appendChild(cabecera);
+
+            function agregarDato(icono, texto) {
+
+                if (!texto) return;
+
+                const dato = crearElemento(
+                    "div",
+                    "cliente-dato"
+                );
+
+                dato.append(
+                    crearElemento("i", `bi ${icono}`),
+                    crearElemento("span", "", texto)
+                );
+
+                tarjeta.appendChild(dato);
+
+            }
+
+            agregarDato("bi-telephone", cliente.telefono);
+
+            agregarDato("bi-envelope", cliente.correo);
+
+            agregarDato(
+                "bi-geo-alt",
+                [
+                    cliente.domicilio,
+                    cliente.municipio
+                ].filter(Boolean).join(", ")
+            );
+
+            const acciones = crearElemento(
+                "div",
+                "cliente-acciones"
+            );
+
+            const editar = crearElemento(
+                "button",
+                "accion"
+            );
+
+            editar.innerHTML =
+                '<i class="bi bi-pencil"></i>Editar';
+
+            editar.disabled = !puedeGuardar();
+
+            editar.onclick = () => abrirFormulario(cliente);
+
+            const expediente = crearElemento(
+                "button",
+                "accion"
+            );
+
+            expediente.innerHTML =
+                '<i class="bi bi-folder2-open"></i>Expediente';
+
+            expediente.onclick = () =>
+                abrirExpediente(cliente.id);
+
+            acciones.append(editar, expediente);
+
+            const numero = telefonoNormalizado(
+                cliente.telefono
+            );
+
+            if (numero) {
+
+                const whatsapp = crearElemento(
+                    "a",
+                    "accion accion-whatsapp"
+                );
+
+                whatsapp.href =
+                    "https://wa.me/" + numero;
+
+                whatsapp.target = "_blank";
+
+                whatsapp.rel = "noopener noreferrer";
+
+                whatsapp.innerHTML =
+                    '<i class="bi bi-whatsapp"></i>WhatsApp';
+
+                acciones.appendChild(whatsapp);
+
+            }
+
+            tarjeta.appendChild(acciones);
+
+            return tarjeta;
+
+        }
+
+        // ABRIR FORMULARIO
+
+        function abrirFormulario(cliente = null) {
+
+            if (!puedeGuardar()) {
+
+                mostrarAlerta(
+                    "Necesitas conexión y datos sincronizados.",
+                    "advertencia"
+                );
+
+                return;
+
+            }
+
+            $("formCliente").reset();
+
+            $("errorFormulario").classList.add("d-none");
+
+            $("clienteId").value = cliente?.id || "";
+
+            $("tituloModal").textContent = cliente
+                ? "Editar cliente"
+                : "Registrar cliente";
+
+            revisionEdicion = Number(cliente?.revision || 0);
+
+            const campos = [
+                "nombre",
+                "telefono",
+                "correo",
+                "domicilio",
+                "municipio",
+                "estado",
+                "observaciones"
+            ];
+
+            campos.forEach(campo => {
+
+                $(campo).value = cliente?.[campo] ??
+                    (campo === "estado" ? "Tlaxcala" : "");
+
+            });
+
+            modalCliente.show();
+
+        }
+
+        // GUARDAR CLIENTE
+
+        $("formCliente").addEventListener(
+            "submit",
+            async evento => {
+
+                evento.preventDefault();
+
+                if (!puedeGuardar()) return;
+
+                const id = $("clienteId").value;
+
+                const nombre = $("nombre").value.trim();
+
+                const telefono = $("telefono").value.trim();
+
+                const numero = telefonoNormalizado(telefono);
+
+                const domicilio = $("domicilio").value.trim();
+
+                const error = $("errorFormulario");
+
+                error.classList.add("d-none");
+
+                if (!nombre || !domicilio || !numero) {
+
+                    error.textContent =
+                        "Completa el nombre, la dirección y un teléfono válido.";
+
+                    error.classList.remove("d-none");
+
+                    return;
+
+                }
+
+                const duplicado = clientes.find(c =>
+
+                    c.id !== id &&
+                    telefonoNormalizado(c.telefono) === numero
+
+                );
+
+                if (duplicado) {
+
+                    const continuar = confirm(
+                        "Este teléfono ya pertenece a " +
+                        duplicado.nombre +
+                        ". ¿Deseas continuar?"
+                    );
+
+                    if (!continuar) return;
+
+                }
+
+                guardando = true;
+
+                actualizarConexion();
+
+                $("btnGuardar").textContent = "Guardando...";
+
+                try {
+
+                    const usuario = obtenerUsuario();
+
+                    const referencia = id
+                        ? doc(db, "clientes", id)
+                        : doc(collection(db, "clientes"));
+
+                    const historial = doc(
+                        collection(db, "historial")
+                    );
+
+                    await runTransaction(db, async transaccion => {
+
+                        const anterior = id
+                            ? await transaccion.get(referencia)
+                            : null;
+
+                        if (id) {
+
+                            if (!anterior.exists()) {
+
+                                throw new Error(
+                                    "El cliente ya no existe."
+                                );
+
+                            }
+
+                            if (
+                                Number(anterior.data().revision || 0)
+                                !== revisionEdicion
+                            ) {
+
+                                throw new Error(
+                                    "Otro administrador modificó este cliente. Cierra y vuelve a abrir el formulario."
+                                );
+
+                            }
+
+                        }
+
+                        const datos = {
+
+                            nombre,
+
+                            nombreNormalizado: normalizar(nombre),
+
+                            telefono,
+
+                            telefonoNormalizado: numero,
+
+                            correo: $("correo").value.trim(),
+
+                            domicilio,
+
+                            municipio: $("municipio").value.trim(),
+
+                            estado: $("estado").value.trim(),
+
+                            observaciones:
+                                $("observaciones").value.trim(),
+
+                            activo: id
+                                ? anterior.data().activo !== false
+                                : true,
+
+                            revision: revisionEdicion + 1,
+
+                            actualizadoEn: serverTimestamp(),
+
+                            actualizadoPor: obtenerNombre(),
+
+                            actualizadoPorUid: usuario.uid
+
+                        };
+
+                        if (id) {
+
+                            transaccion.update(referencia, datos);
+
+                        } else {
+
+                            transaccion.set(referencia, {
+
+                                ...datos,
+
+                                creadoEn: serverTimestamp(),
+
+                                creadoPor: obtenerNombre(),
+
+                                creadoPorUid: usuario.uid
+
+                            });
+
+                        }
+
+                        transaccion.set(historial, {
+
+                            modulo: "Clientes",
+
+                            accion: id ? "editar" : "registrar",
+
+                            descripcion: nombre,
+
+                            clienteId: referencia.id,
+
+                            usuario: obtenerNombre(),
+
+                            usuarioUid: usuario.uid,
+
+                            fecha: serverTimestamp()
+
+                        });
+
+                    });
+
+                    modalCliente.hide();
+
+                    mostrarAlerta(
+                        "Cliente guardado correctamente.",
+                        "exito"
+                    );
+
+                } catch (e) {
+
+                    console.error(e);
+
+                    error.textContent = e.message ||
+                        "No se pudo guardar el cliente.";
+
+                    error.classList.remove("d-none");
+
+                } finally {
+
+                    guardando = false;
+
+                    $("btnGuardar").innerHTML =
+                        '<i class="bi bi-check-lg me-2"></i>Guardar cliente';
+
+                    mostrarClientes();
+
+                }
+
+            }
+        );
+
+        // EXPEDIENTE DEL CLIENTE
+
+        function abrirExpediente(id) {
+
+            clienteExpediente = id;
+
+            mostrarExpediente();
+
+            modalExpediente.show();
+
+        }
+
+        function mostrarExpediente() {
+
+            const cliente = clientes.find(
+                c => c.id === clienteExpediente
+            );
+
+            if (!cliente) return;
+
+            const datos = $("datosExpediente");
+
+            datos.replaceChildren();
+
+            const tarjeta = crearElemento("div", "tarjeta");
+
+            tarjeta.appendChild(
+                crearElemento("h4", "", cliente.nombre)
+            );
+
+            [
+                ["Teléfono", cliente.telefono],
+                ["Correo", cliente.correo],
+                ["Dirección", cliente.domicilio],
+                ["Municipio", cliente.municipio],
+                ["Estado", cliente.estado],
+                ["Observaciones", cliente.observaciones]
+
+            ].forEach(([titulo, valor]) => {
+
+                if (!valor) return;
+
+                const linea = crearElemento("p", "mb-2");
+
+                linea.append(
+                    crearElemento("strong", "", titulo + ": "),
+                    document.createTextNode(valor)
+                );
+
+                tarjeta.appendChild(linea);
+
+            });
+
+            datos.appendChild(tarjeta);
+
+            const eventos = celebraciones.filter(
+                e => e.clienteId === cliente.id
+            ).sort((a, b) =>
+
+                String(b.fecha || "").localeCompare(
+                    String(a.fecha || "")
+                )
+
+            );
+
+            const lista = $("eventosExpediente");
+
+            lista.replaceChildren();
+
+            if (errorEventos) {
+
+                lista.textContent =
+                    "No se pudo consultar el historial de celebraciones.";
+
+            } else if (!eventosCargados) {
+
+                lista.textContent = "Cargando celebraciones...";
+
+            } else {
+
+                if (!eventosSincronizados) {
+
+                    lista.appendChild(
+                        crearElemento(
+                            "p",
+                            "aviso-datos",
+                            "Información almacenada. Puede no estar actualizada."
+                        )
+                    );
+
+                }
+
+                if (!eventos.length) {
+
+                    lista.appendChild(
+                        crearElemento(
+                            "div",
+                            "tarjeta vacio",
+                            "Este cliente no tiene celebraciones registradas en los datos disponibles."
+                        )
+                    );
+
+                }
+
+                eventos.forEach(evento => {
+
+                    const enlace = crearElemento(
+                        "a",
+                        "registro d-block"
+                    );
+
+                    enlace.href =
+                        "agenda.html?celebracionId=" +
+                        encodeURIComponent(evento.id);
+
+                    enlace.append(
+
+                        crearElemento(
+                            "h5",
+                            "",
+                            evento.nombreEvento ||
+                            evento.tipo ||
+                            "Celebración"
+                        ),
+
+                        crearElemento(
+                            "p",
+                            "",
+                            formatoFecha(evento.fecha) +
+                            " · " +
+                            formatoHora(evento.hora)
+                        ),
+
+                        crearElemento(
+                            "p",
+                            "",
+                            evento.lugar || ""
+                        ),
+
+                        crearElemento(
+                            "strong",
+                            "",
+                            moneda(evento.total)
+                        )
+
+                    );
+
+                    const estado = evento.estado || "pendiente";
+
+                    enlace.appendChild(
+                        crearElemento(
+                            "span",
+                            "estado ms-2 estado-" + estado,
+                            estado
+                        )
+                    );
+
+                    lista.appendChild(enlace);
+
+                });
+
+            }
+
+            const nueva = $("btnNuevaCelebracion");
+
+            nueva.hidden = cliente.activo === false;
+
+            nueva.href =
+                "agenda.html?nuevo=1&clienteId=" +
+                encodeURIComponent(cliente.id);
+
+            $("btnArchivar").textContent =
+                cliente.activo === false
+                    ? "Reactivar cliente"
+                    : "Archivar cliente";
+
+            $("btnArchivar").disabled = !puedeGuardar();
+
+        }
+
+        // ARCHIVAR O REACTIVAR
+
+        $("btnArchivar").addEventListener("click", async () => {
+
+            if (!puedeGuardar()) return;
+
+            const cliente = clientes.find(
+                c => c.id === clienteExpediente
+            );
+
+            if (!cliente) return;
+
+            const activar = cliente.activo === false;
+
+            const accion = activar ? "reactivar" : "archivar";
+
+            if (!confirm(`¿Deseas ${accion} este cliente?`)) {
+                return;
+            }
+
+            guardando = true;
+
+            actualizarConexion();
+
+            try {
+
+                const referencia = doc(
+                    db,
+                    "clientes",
+                    cliente.id
+                );
+
+                const historial = doc(
+                    collection(db, "historial")
+                );
+
+                await runTransaction(db, async transaccion => {
+
+                    const actual = await transaccion.get(
+                        referencia
+                    );
+
+                    if (!actual.exists()) {
+
+                        throw new Error(
+                            "El cliente ya no existe."
+                        );
+
+                    }
+
+                    const datos = actual.data();
+
+                    if (
+                        Number(datos.revision || 0) !==
+                        Number(cliente.revision || 0)
+                    ) {
+
+                        throw new Error(
+                            "El cliente fue modificado por otro administrador."
+                        );
+
+                    }
+
+                    transaccion.update(referencia, {
+
+                        activo: activar,
+
+                        revision: Number(datos.revision || 0) + 1,
+
+                        actualizadoEn: serverTimestamp(),
+
+                        actualizadoPor: obtenerNombre(),
+
+                        actualizadoPorUid: obtenerUsuario().uid
+
+                    });
+
+                    transaccion.set(historial, {
+
+                        modulo: "Clientes",
+
+                        accion,
+
+                        descripcion: cliente.nombre,
+
+                        clienteId: cliente.id,
+
+                        usuario: obtenerNombre(),
+
+                        usuarioUid: obtenerUsuario().uid,
+
+                        fecha: serverTimestamp()
+
+                    });
+
+                });
+
+                modalExpediente.hide();
+
+                mostrarAlerta(
+                    activar
+                        ? "Cliente reactivado."
+                        : "Cliente archivado.",
+                    "exito"
+                );
+
+            } catch (error) {
+
+                mostrarAlerta(
+                    error.message || "No se pudo realizar el cambio.",
+                    "error"
+                );
+
+            } finally {
+
+                guardando = false;
+
+                mostrarClientes();
+
+            }
+
+        });
+
+        // BUSCADOR Y FILTROS
+
+        $("buscar").addEventListener(
+            "input",
+            mostrarClientes
+        );
+
+        $("filtro").addEventListener(
+            "change",
+            mostrarClientes
+        );
+
+        $("btnNuevo").addEventListener(
+            "click",
+            () => abrirFormulario()
+        );
+
+        function cambioConexion() {
+
+            mostrarClientes();
+
+            if (clienteExpediente) {
+                mostrarExpediente();
+            }
+
+        }
+
+        window.addEventListener("online", cambioConexion);
+
+        window.addEventListener("offline", cambioConexion);
+
+        // INICIALIZAR Y SINCRONIZAR
+
+        protegerPagina(() => {
+
+            iniciarApp("Clientes");
+
+            const detenerClientes = onSnapshot(
+
+                collection(db, "clientes"),
+
+                { includeMetadataChanges: true },
+
+                snapshot => {
+
+                    clientes = snapshot.docs.map(d => ({
+
+                        ...d.data(),
+
+                        id: d.id
+
+                    }));
+
+                    clientesCargados = true;
+
+                    errorDatos = false;
+
+                    sincronizado =
+                        !snapshot.metadata.fromCache &&
+                        !snapshot.metadata.hasPendingWrites;
+
+                    mostrarClientes();
+
+                    if (clienteExpediente) {
+
+                        mostrarExpediente();
+
+                    }
+
+                },
+
+                error => {
+
+                    console.error(error);
+
+                    errorDatos = true;
+
+                    sincronizado = false;
+
+                    mostrarClientes();
+
+                }
+
+            );
+
+            const detenerEventos = onSnapshot(
+
+                collection(db, "celebraciones"),
+
+                { includeMetadataChanges: true },
+
+                snapshot => {
+
+                    celebraciones = snapshot.docs.map(d => ({
+
+                        ...d.data(),
+
+                        id: d.id
+
+                    }));
+
+                    eventosCargados = true;
+
+                    errorEventos = false;
+
+                    eventosSincronizados =
+                        !snapshot.metadata.fromCache &&
+                        !snapshot.metadata.hasPendingWrites;
+
+                    if (clienteExpediente) {
+
+                        mostrarExpediente();
+
+                    }
+
+                },
+
+                error => {
+
+                    console.error(error);
+
+                    errorEventos = true;
+
+                    eventosSincronizados = false;
+
+                    if (clienteExpediente) {
+
+                        mostrarExpediente();
+
+                    }
+
+                }
+
+            );
+
+            window.addEventListener("pagehide", evento => {
+
+                if (evento.persisted) return;
+
+                detenerClientes();
+
+                detenerEventos();
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
